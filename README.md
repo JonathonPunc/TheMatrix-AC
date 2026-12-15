@@ -25,15 +25,19 @@ You need your own Asheron's Call client and game files.
 | Characters per account | 20 | 11 |
 | Character delete wait | 1 hour | longer |
 | PK | PK Lite server | normal |
+| Stipends (Monroe, Society Masters) | Every 2 days, no monthly cap | weekly; Monroe 4 per month |
 
 ### New player start
 - The **Training Academy** works as in retail. On exit, players reach **level 50**.
 - The **Pathwarden Chest** has extra starter gear, including:
   - 75 MMDs (250,000-pyreal trade notes);
   - 500 Prismatic Tapers;
+  - a **Portal Hub Gem** and a **Town Network Portal Gem** (neither is used up);
+  - all 5 magic foci (Enchantment, Artifice, Verdancy, Strife and Shadow for Void), so every school can be learned;
   - no-requirement **Aerfalle's Mana-infused Pallium** and **Quick Strike Gauntlets**;
   - **Punc's Gift**, a no-requirement bracelet with Epic Invulnerability, Epic Magic Resistance, Epic Strength, Moderate Coordination, Epic Health Gain and Epic Stamina Gain (health and stamina regeneration). Its mana never runs out. It's bonded and attuned, so it never drops on death and can't be traded.
   - **The Oracle's Gift**, a no-requirement ring with legendary cantrips for every offensive skill: Heavy, Light, Finesse, Two Handed, Missile, Dual Wield, Sneak Attack, Dirty Fighting, Recklessness, War Magic and Void Magic. Its mana never runs out; bonded and attuned.
+- **One set of starter chests per account, please.** Each account gets 1 Pathwarden Chest, and each internet connection up to 3 (one per account, matching the 3-account limit). The first chest over either limit gets a warning in global chat; the next one gets that connection banned.
 
 ### Marketplace
 - **`/marketplace` and `/mp` are instant.** There's no 14-second recall animation, and moving doesn't cancel it. The PK-timer and busy checks still apply.
@@ -42,20 +46,23 @@ You need your own Asheron's Call client and game files.
   - all **war ring spell scrolls**, levels 7 and 8, at 5,000 pyreals each;
   - **Prismatic Peas**, about 3,850 pyreals each (no retail vendor sells these). Splitting one with a Splitting Tool gives **1,000 Prismatic Tapers** (retail: 50).
 - **The Oracle buys almost anything**, like the Arcanum Broker: weapons, armor, clothing, jewelry, food, misc, packs, gems, comps, scrolls, keys, casters, trade notes, mana stones, tinkering tools and salvage, plus level 8 spell components (glyphs, inks, quills) and other crafting items. She pays 90% of value and takes items or stacks worth up to 100,000,000.
+- **Rare Exchanger** at the south end of the main hall: hand him an MMD note, then a rare gem, and he gives you a random rare gem.
 - **Vendors pay big sales in MMD notes.** Any sale worth 250,000 or more is paid mostly in 250,000-pyreal trade notes, with the rest in pyreals.
+- **Crystal of Brilliance**, beside the Oracle: use it and it casts on you **Brilliance** (the Focusing Stone's Focus buff), **Legendary Strength, Endurance and Focus**, and **Legendary Armor, Weapon, Item and Magic Item Tinkering**. Everything it casts lasts **5 minutes**. Its buffs don't stack with the same cantrips on your gear (the stronger one applies).
 - **Tank**, the weapons vendor next to the Oracle, sells **no-wield-requirement starter weapons**:
-  - a **Fire Rending** (Flaming) and a **Pierce Rending** version of every weapon type, plus arrows, bolts and atlatl darts;
+  - a **Fire Rending** (Flaming) and a **Pierce Rending** version of every weapon type, plus arrows, bolts and atlatl darts (the two-handed **Nodachi** and **Greataxe** come as **Slashing** with **Slash Rending** instead of Piercing, since their full-power swing slashes);
   - the types: every melee type and style, bows, crossbows, atlatls, and casters (wands, orbs, sceptres, batons and staves);
-  - mods: only +10% melee defense, plus +10% mana conversion on casters.
+  - mods: +10% melee defense on everything, +10% attack on melee weapons, and +10% mana conversion on casters.
+  - also **healing kits** (Handy up to Plentiful), **Lesser and Greater Stamina Kits**, and everything a fletcher sells: special arrows and quarrels, arrowheads, shafts, spiketails and their wrapped bundles, including prismatic arrowheads.
 - **Cypher**, the armor vendor next to Tank, sells **190 no-requirement armor pieces** for 500 pyreals each (spells removed, armor level capped at 200):
   - full sets of Chainmail, Scalemail, Platemail, Studded Leather, Yoroi, Celdon, Amuli, Koujia, Chiran, Lorica, Nariyid, Diforsa, Alduressa, Tenassa, Haebrean, Knorr Academy and Sedgemail Leather;
   - cool looks for tailoring: the Olthoi Celdon, Amuli, Koujia and Alduressa sets, Covenant, Prismatic Shadow, Prismatic Celdon and Amuli, and the Shadow Celdon, Amuli and Koujia pieces;
   - Cypher himself wears the Olthoi Celdon set.
-- **Morpheus**, next to the Oracle, trades **Rare Tokens** for rares: every rare weapon (61) costs **5 tokens** and every rare armor piece or shield (32) costs **3 tokens**. He doesn't buy items.
+- **Morpheus**, next to the Oracle, trades **Rare Tokens** for rares: every rare weapon (61) costs **5 tokens** and every rare armor piece or shield (32) costs **3 tokens**. He also sells a **Crate of Boxed Augmentation Gems** for **1 token**; using it gives **5 Boxed Augmentation Gems**. A **Box Of Ten Promissory Notes** is also **1 token**. He doesn't buy items.
 - **Neo**, next to Morpheus, is the tailor. He sells:
   - **tailoring tools:** armor and weapon tailoring kits, the top and bottom layering tools, and the main, middle and lower reduction tools;
   - **Green, Red and Blue Shadow Dye;**
-  - **Matrix-style looks** with no requirements: the Trench Coat, the White Rabbit Mask, seven "Agent" masks (Virindi, Obsidian Director's, Shadow and Inviso), both Shou-jen ninja outfits (the Master Liao quest set and the Reinforced set), and 19 katanas, tachis and nodachis. They have no spells, armor is capped at 200 and weapon damage at 53, so they're for style and tailoring, not upgrades.
+  - **Matrix-style looks** with no requirements: the Trench Coat, the White Rabbit Mask, seven "Agent" masks (Virindi, Obsidian Director's, Shadow and Inviso), both Shou-jen ninja outfits (the Master Liao quest set and the Reinforced set), and 19 katanas, tachis and nodachis. They have no spells or imbues, armor is capped at 200 and weapon damage at 53, and the Purified Mouryou weapons have their Crushing Blow, Shadow slayer and armor-ignore removed, so they're for style and tailoring, not upgrades.
 - **Garbage Barrel** at the end of the vendor row: give it any item to throw it away (attuned items are refused).
 - **The 5 Professors** (spell teachers):
   - all price dialogue matches the real prices;
@@ -89,6 +96,16 @@ You need your own Asheron's Call client and game files.
 - **Egg Orchard monsters** have half their usual melee and magic defense, and give **2× XP**.
 - **Creepy Canyons monsters** (Stompers, Darling) give normal XP (the 2× boost was removed on 2026-12-14) and respawn every 2 minutes instead of 4.
 - The same monster types elsewhere get the same boost: Stompers in the Hidden Laboratory, and the Olthoi Slashers and Slayers from the Asheron Invasion spawner in Matron Hive East.
+- **Enlightenment with `/enl`** at level 275, as many times as you like:
+  - **Needs:** level 275, no vitae, out of combat, not in a dungeon (the Marketplace is fine), and enough free main-pack slots to take off everything you wear.
+  - **You lose:** your level (back to 1), all skills and the experience spent on them, active spells, and your fellowship.
+  - **You keep:** unspent experience, attributes, luminance auras, augmentations, society, quests and items.
+  - **You gain:** +1 to all trained skills and +2 vitality per enlightenment, the retail titles for the first five, and a server-wide announcement.
+  - The retail Font of Enlightenment still works with its own rules.
+- **Tinkering:**
+  - Items can be tinkered **12 times** instead of 10, both weapons and armor. Tinks 11 and 12 are harder (difficulty ×5 and ×5.5, after ×4.5 for the 10th).
+  - **Melee weapons can hold two imbues:** one rending imbue (Acid, Bludgeon, Cold, Lightning, Fire, Pierce or Slash) plus either Critical Strike or Armor Rending, in either order. Armor, missile weapons and casters still take only one imbue.
+  - A successful **foolproof imbue** on a melee weapon or caster has a **1% chance** to also add **Crippling Blow**. That bonus doesn't count against the two-imbue limit.
 - The original Withered, Creepy Canyons and Egg Orchard portals elsewhere in the world also have **no level requirements**.
 
 ### New chat commands
@@ -106,6 +123,7 @@ You need your own Asheron's Call client and game files.
 | `/bank withdraw pyreals <amount\|all>` | Paid out as trade notes plus pyreals. Amounts like `5m` or `250k` work. |
 | `/bank withdraw lum <amount\|all>` | Up to this character's luminance cap |
 | `/bank withdraw keys <uses>` / `agedkeys <uses>` | Keys are banked as uses (a 3-use key = 3) and paid out as 5/4/3/2/1-use keys. Withdrawn keys get a fresh 24-hour timer. Spell components can't be banked. |
+| `/enl` | **Enlighten** at level 275 (same as `/enlighten`; `/enl info` explains it). Asks for a Yes first, then a short ritual: stay put. |
 
 The game client keeps `/fellow`, `/fellowship`, `/f`, `/g` and `/group` for fellowship chat, so server commands can't use those names.
 
@@ -115,6 +133,13 @@ The game client keeps `/fellow`, `/fellowship`, `/f`, `/g` and `/group` for fell
 
 | Date | Change |
 |---|---|
+| 2026-12-15 | `/enl` (and `/enlighten`) enlightenment at level 275, no cap: lose level, skills and skill XP, buffs, fellowship; keep unspent XP, attributes, lum auras, augs, society, quests; +1 all trained skills and +2 vitality each. Modelled on the ACECustom fork's /enlighten (AGPL) without its token/luminance costs |
+| 2026-12-15 | Morpheus sells a Box Of Ten Promissory Notes for 1 Rare Token |
+| 2026-12-15 | Morpheus sells a Crate of Boxed Augmentation Gems for 1 Rare Token; using it gives 5 Boxed Augmentation Gems |
+| 2026-12-15 | Pathwarden watch limits changed to 1 chest per account and 3 per IP. The first claim over either limit warns in global chat; the second bans the IP (was: 5th claim from one IP warns, 6th bans) |
+| 2026-12-15 | Neo's five Purified Mouryou weapons lose their rends (Crushing Blow, Shadow slayer, armor-ignore), so they're only good for tailoring. Copies bought earlier keep them |
+| 2026-12-15 | Crystal of Brilliance next to the Oracle: casts Brilliance (2348), Legendary Strength/Endurance/Focus (6107, 6104, 6105) and Legendary Armor/Weapon/Item/Magic Item Tinkering (6042, 6039, 6057, 6062) on whoever uses it; everything it casts lasts 5 minutes |
+| 2026-12-15 | Tinkering: 12 tinks instead of 10; melee weapons can take a second imbue (rend + Critical Strike or Armor Rending); 1% chance for a foolproof imbue on a melee weapon or caster to also add Crippling Blow |
 | 2026-12-14 | All earned luminance (kills, quests, fellowship shares) goes to the account bank instead of the character's luminance pool, whether or not the character has unlocked luminance or is at its cap |
 | 2026-12-14 | Matrix Hive Legionaries raised from level 100 to 200 (attributes, 1,500 health/stamina, defence and attack skills, armour ×7/3 keeping element ratios, bite damage 45→100) with XP 80k→300k and luminance 50→150 per kill; retail Swarm Legionaries elsewhere unchanged |
 | 2026-12-14 | Matrix Hive Legionaries renamed "Matrix Swarm Legionary" (quest tracker text updated to match) |
@@ -122,6 +147,14 @@ The game client keeps `/fellow`, `/fellowship`, `/f`, `/g` and `/group` for fell
 | 2026-12-14 | Dozer's shop lists Steel, Granite, Iron, Mahogany and Green Garnet vouchers first, then the rest alphabetically |
 | 2026-12-14 | Generated loot's Arcane Lore requirement capped at 375 (applies to newly generated items; tinkering can still raise it afterwards) |
 | 2026-12-14 | `/b` added as a short name for `/bank` (so `/b d` = `/bank deposit`, `/b w lum all` = `/bank withdraw lum all`) |
+| 2026-12-14 | Selling trade notes to a vendor pays pyreals again (any sale that includes a trade note is paid fully in pyreals; other sales of 250,000+ still pay mostly in MMD notes) |
+| 2026-12-14 | Pathwarden Chest also gives a Portal Hub Gem and a Town Network Portal Gem (the ones the Oracle sells) |
+| 2026-12-14 | Rare Exchanger added to the Marketplace main hall (south end): give him an MMD, then a rare gem, for a random rare gem |
+| 2026-12-14 | Stipends every 2 days instead of weekly: Monroe's Town Network stipend (and his 4-per-month cap removed) and the Society Masters' stipend; their dialogue says "two days" |
+| 2026-12-14 | All 48 of Tank's melee weapons get +10% attack (none had an attack mod). Copies bought earlier keep their old stats |
+| 2026-12-14 | Tank also sells healing kits (Handy to Plentiful), Lesser and Greater Stamina Kits, and a fletcher's stock (special arrows/quarrels, heads, shafts, spiketails and wrapped bundles, prismatic arrowheads) |
+| 2026-12-14 | Tank's two-handed Piercing Nodachi and Piercing Greataxe are now Slashing Nodachi and Slashing Greataxe (slash damage, Slash Rending) |
+| 2026-12-14 | Pathwarden Chest also gives the Foci of Shadow (Void Magic), alongside the other four foci |
 | 2026-12-14 | Trinity has black hair and a fixed hairstyle (no random hair roll on spawn) |
 | 2026-12-14 | Matrix Hive: custom Olthoi dungeon in the unused landblock 8302 (a spare copy of the Training Academy; only its Olthoi tunnels are used): 346 no-corpse Legionaries on a 60 s respawn (placed at each room's floor centre; room reference points can lie outside the room and fail to spawn) with bonus drops into the killer's pack, the Matrix Queen boss with a head drop, a Portal Hub portal, Trinity's daily 5,000-kill quest, Salvage Tokens and Dozer the salvage vendor |
 | 2026-12-14 | Creepy Canyons XP boost removed (Darling, Stompers back to normal XP; Egg Orchard keeps 2×) |
