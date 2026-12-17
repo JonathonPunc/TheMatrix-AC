@@ -16,7 +16,9 @@ You need your own Asheron's Call client and game files.
 | Aetheria drops (`aetheria_drop_rate`) | 3× | 1× |
 | Trophy drops (`trophy_drop_rate`) | 2× | 1× |
 | Legendary cantrip drops (`legendary_cantrip_drop_rate`) | 2.5× | 1× |
-| Rare drop chance (`rare_drop_rate_percent`) | 0.2% (1 in 500; was 0.8% until 2026-12-14) | 0.04% (1 in 2,500) |
+| Rare drop chance (`rare_drop_rate_percent`) | 1 in 1,500 (0.0667%; was 1 in 500 until 2026-12-15) | 0.04% (1 in 2,500) |
+| Tier 2 / tier 3 rare (`rare_tier2_odds`, `rare_tier3_odds`) | 1 in 10,000 / 1 in 125,000 | 1 in 25,000 / 1 in 250,000 |
+| Rare Token (`rare_token_odds`) | 1 in 20,000, rolled separately | none |
 | Monster respawn time | Half as long (2× faster) | retail timers |
 | Fellowship size | Up to 30 | 9 |
 | Fellowship even XP share | From level 1 | level 50 |
@@ -44,11 +46,14 @@ You need your own Asheron's Call client and game files.
 - **The Oracle** sells:
   - all archmage items;
   - all **war ring spell scrolls**, levels 7 and 8, at 5,000 pyreals each;
+  - **Diamond Scarabs**, 140 pyreals each (no player-reachable vendor sells these in retail);
   - **Prismatic Peas**, about 3,850 pyreals each (no retail vendor sells these). Splitting one with a Splitting Tool gives **1,000 Prismatic Tapers** (retail: 50).
 - **The Oracle buys almost anything**, like the Arcanum Broker: weapons, armor, clothing, jewelry, food, misc, packs, gems, comps, scrolls, keys, casters, trade notes, mana stones, tinkering tools and salvage, plus level 8 spell components (glyphs, inks, quills) and other crafting items. She pays 90% of value and takes items or stacks worth up to 100,000,000.
 - **Rare Exchanger** at the south end of the main hall: hand him an MMD note, then a rare gem, and he gives you a random rare gem.
 - **Vendors pay big sales in MMD notes.** Any sale worth 250,000 or more is paid mostly in 250,000-pyreal trade notes, with the rest in pyreals.
-- **Crystal of Brilliance**, beside the Oracle: use it and it casts on you **Brilliance** (the Focusing Stone's Focus buff), **Legendary Strength, Endurance and Focus**, and **Legendary Armor, Weapon, Item and Magic Item Tinkering**. Everything it casts lasts **5 minutes**. Its buffs don't stack with the same cantrips on your gear (the stronger one applies).
+- **Legendary chest room** in the Marketplace, the room south of the portal room: 24 retail chests in four rows of six. **Legendary Weapon, Armor and Magic Chests** open with a Legendary Key; **Legendary Chests** open with an aged Legendary Key. Each chest refills on its own timer.
+- **Matrix Packs** (102 slots, same as the main pack), sold by the Oracle for **1 million pyreals** each (999,999), in four colours: **Green**, **Teal**, **Olive** and **Brown**. The retail Backpack holds 24 (the biggest retail pack, a rare, holds 48). You can still carry 7 side packs (8 with Shadow of the Seventh Mule). *Being tested; not announced yet.*
+- **Crystal of Brilliance**, in the centre of the main Marketplace hall: use it and it casts on you **Brilliance** (the Focusing Stone's Focus buff), **Legendary Strength, Endurance and Focus**, **Legendary Armor, Weapon, Item and Magic Item Tinkering**, and then the level 8 buffs **Strength, Endurance, Coordination, Focus, Magic Item Tinkering, Weapon Tinkering, Item Tinkering and Armor Tinkering**. Everything it casts lasts **5 minutes**. Its buffs don't stack with the same cantrips on your gear (the stronger one applies).
 - **Tank**, the weapons vendor next to the Oracle, sells **no-wield-requirement starter weapons**:
   - a **Fire Rending** (Flaming) and a **Pierce Rending** version of every weapon type, plus arrows, bolts and atlatl darts (the two-handed **Nodachi** and **Greataxe** come as **Slashing** with **Slash Rending** instead of Piercing, since their full-power swing slashes);
   - the types: every melee type and style, bows, crossbows, atlatls, and casters (wands, orbs, sceptres, batons and staves);
@@ -74,12 +79,12 @@ You need your own Asheron's Call client and game files.
   - Creepy Canyons;
   - Egg Orchard.
 
-- **Matrix Hive**, a new Olthoi dungeon through its own portal at the **Portal Hub** (40 m east of the centre, off to the side): **346 Matrix Swarm Legionaries** (2–3 per tunnel room) (level 200: 1,500 health, 350 armour, ~100 damage bites; 300,000 XP and 150 luminance per kill before the 5× multipliers; only this dungeon's copy is changed) that respawn every 60 seconds and **leave no corpse**. Instead each kill has a chance to put a bonus straight into your pack: **1% an MMD**, **0.5% a random Foolproof salvage**, **0.5% a Salvage Token**, **1% a Legendary Key** (if your pack is full, it lands on the ground). You arrive in the Academy tunnels' old boss room; at the far end, 76 rooms in, is the **Matrix Queen** (level 200, 2,000,000 XP, 500 luminance, respawns every 10 minutes), who always drops the **Head of the Matrix Queen**.
+- **Matrix Hive**, a new Olthoi dungeon through its own portal at the **Portal Hub** (40 m east of the centre, off to the side): **346 Matrix Swarm Legionaries** (2–3 per tunnel room) (level 200: 1,500 health, 350 armour, ~100 damage bites; 300,000 XP and 150 luminance per kill before the 5× multipliers; only this dungeon's copy is changed) that respawn every 60 seconds and **leave no corpse**. Instead each kill has a chance to put a bonus straight into your pack: **1% an MMD**, **0.2% (1 in 500) a random Foolproof salvage**, **0.5% a Salvage Token**, **1% a Legendary Key** (if your pack is full, it lands on the ground). You arrive in the Academy tunnels' old boss room; at the far end, 76 rooms in, is the **Matrix Queen** (level 200, 2,000,000 XP, 500 luminance, respawns every 10 minutes), who always drops the **Head of the Matrix Queen**.
 - **Trinity** stands beside the Matrix Hive portal with a **daily quest: kill 5,000 Legionaries**. The reward is **1,000,000,000 XP** and **2,500,000 luminance** (after the multipliers). You can repeat it every 20 hours.
 - **Dozer**, in the Marketplace across the room from Neo, trades **1 Salvage Token for a Salvage Bag Voucher**; use the voucher to get a full bag of salvage (100 units, workmanship 10) of any of 71 materials.
 
 ### Portal Hub
-- **Portal Hub Gem:** sold by the Oracle for **1 pyreal**. It never gets used up, and using it **teleports you instantly** to the Portal Hub, two rings of portals plus Asheron's Castle (26 in all) on the empty sand flats at the far north-east edge of the world. You can't use it while your PK timer is active, or inside the Training Academy.
+- **Portal Hub Gem:** sold by the Oracle for **1 pyreal**. It never gets used up, and using it **teleports you instantly** to the Portal Hub, two rings of portals plus Asheron's Castle (26 in all), plus an **Ayan Baqur** portal on the west side on the empty sand flats at the far north-east edge of the world. You can't use it while your PK timer is active, or inside the Training Academy.
 - **The portals**, all with no level requirements. Inner ring:
   - Graveyard, Hoshino Fortress, Rynthid Encampment, Paradox-touched Valley Tent, Neftet and Gear Knight Invasion Area (the end-game set);
   - The Colosseum, Aerlinthe Island, Black Spawn Den and Hills Citadel (Lugian Citadel);
@@ -88,7 +93,7 @@ You need your own Asheron's Call client and game files.
 - **Asheron's Castle** has a spot of its own, due north beyond the outer ring.
 
 ### Gameplay
-- **Rare Tokens** drop from monsters that can drop rares, at half the chance of a gem (tier 1) rare, rolled separately from normal rares. They have the gold rare background, so rare loot rules pick them up. Spend them at Morpheus.
+- **Rare Tokens** drop from monsters that can drop rares, at 1 in 20,000 per kill, rolled separately from normal rares. They have the gold rare background, so rare loot rules pick them up. Spend them at Morpheus.
 - **The Graveyard is always in night mode.** Its night spawns (undead, wisps, ghosts, pyre champions, exhumed bones) run around the clock, along with night-only NPCs like Hurnmel the Smith and Lady Tairla Mhoire. Its daytime rat and pyre skeleton camps are switched off. The sky still follows the normal day/night cycle.
 - **You never drop pyreals when you die.** Retail drops half your pyreals above level 5. Trade notes never dropped anyway, because they're bonded. Other death items work as in retail.
 - **The Town Network Portal Gem teleports you instantly and is never used up**, like the Portal Hub Gem, instead of summoning a portal. This applies to new gems; ones bought before the change keep the old behaviour.
@@ -102,6 +107,7 @@ You need your own Asheron's Call client and game files.
   - **You keep:** unspent experience, attributes, luminance auras, augmentations, society, quests and items.
   - **You gain:** +1 to all trained skills and +2 vitality per enlightenment, the retail titles for the first five, and a server-wide announcement.
   - The retail Font of Enlightenment still works with its own rules.
+- **Attribute respec is free, once a day:** Chafulumisa in Asheron's Castle resets your attributes for free every time, with a 1-day cooldown (retail: first one free, then 10–100 MMDs + 100k–1M luminance, 30-day cooldown). The Wardens' 30-minute window to make attribute gems is unchanged.
 - **Tinkering:**
   - Items can be tinkered **12 times** instead of 10, both weapons and armor. Tinks 11 and 12 are harder (difficulty ×5 and ×5.5, after ×4.5 for the 10th).
   - **Melee weapons can hold two imbues:** one rending imbue (Acid, Bludgeon, Cold, Lightning, Fire, Pierce or Slash) plus either Critical Strike or Armor Rending, in either order. Armor, missile weapons and casters still take only one imbue.
@@ -116,12 +122,14 @@ You need your own Asheron's Call client and game files.
 | `/invite <player>` | Recruit an online player by name, from anywhere. Creates a fellowship first if needed. |
 | `/fquit` | Leave your fellowship |
 | `/fdisband` | Disband your fellowship (leader only) |
+| `/fship landblock` | Invite everyone in your dungeon who isn't already in a fellowship (creates one if you don't have one). Leader only, unless the fellowship is open. Doesn't work outdoors or in the Marketplace. Players who ignore fellowship requests are skipped; the rest get the normal invite (or join at once if they auto-accept). |
+| whisper `xp` | Whisper **xp** to anyone in a fellowship (`/tell Name, xp`) and you join that fellowship straight away, no popup. Doesn't work if you're already in a fellowship, or the fellowship is full or quest-locked. |
 | `/bank` | Show your bank. The bank is shared by every character on your account. |
-| `/b` | Short for `/bank`: `/b d` deposits, `/b w lum all` withdraws, and so on. `d` and `w` also work after `/bank`. |
-| `/bank deposit` | Deposit all pyreals, trade notes and legendary keys you carry (`/bank deposit pyreals` or `/bank deposit keys` for just one) |
-| `/bank deposit lum <amount\|all>` | Deposit luminance already on a character. **All luminance you earn goes straight to the bank**, never onto the character (a running total is shown at most every 5 minutes); use `/bank withdraw lum` to move it onto a character to spend. |
+| `/b` | Short for `/bank`: `/b d` deposits, `/b w py 5m` withdraws, and so on. `d` and `w` also work after `/bank`. |
+| `/bank deposit` | Deposit all pyreals, trade notes, **Pyreal Peas (50,000 each) and Gold Peas (25,000 each)** and legendary keys you carry (`/bank deposit pyreals` or `/bank deposit keys` for just one) |
+| `/bank deposit lum <amount\|all>` | Deposit luminance already on a character. **All luminance you earn goes straight to the bank**, never onto the character (a running total is shown at most every 5 minutes). **Luminance is spent straight from the bank**: luminance NPCs use what's on the character first, then the bank, so there's nothing to withdraw and no character cap. |
+| (vendors) | **Vendors use your bank:** when buying, whatever your carried pyreals don't cover comes out of your bank automatically. |
 | `/bank withdraw pyreals <amount\|all>` | Paid out as trade notes plus pyreals. Amounts like `5m` or `250k` work. |
-| `/bank withdraw lum <amount\|all>` | Up to this character's luminance cap |
 | `/bank withdraw keys <uses>` / `agedkeys <uses>` | Keys are banked as uses (a 3-use key = 3) and paid out as 5/4/3/2/1-use keys. Withdrawn keys get a fresh 24-hour timer. Spell components can't be banked. |
 | `/enl` | **Enlighten** at level 275 (same as `/enlighten`; `/enl info` explains it). Asks for a Yes first, then a short ritual: stay put. |
 
@@ -133,6 +141,27 @@ The game client keeps `/fellow`, `/fellowship`, `/f`, `/g` and `/group` for fell
 
 | Date | Change |
 |---|---|
+| 2026-12-16 | Fellowship invites reach busy players (setting `fellow_busy_no_recruit` = false; was true, retail). Players who are mid-action, e.g. macroing, no longer answer "is busy". Live without a restart |
+| 2026-12-16 | Legendary chest room: 6 each of Legendary Weapon (48744), Armor (48741), Magic (48742) and Legendary Chest (48743) in the empty room south of the portal room (x 85-105, y -65..-45; cells 016C021C/021D/0238/0239), GUIDs 7016CE20-7016CE37. Live after the next restart |
+| 2026-12-16 | Matrix Hive Foolproof salvage drop lowered from 0.5% (1 in 200) to 0.2% (1 in 500) per Legionary kill. Live after the next restart |
+| 2026-12-16 | Fellowship luminance reaches every fellow in range, flagged or not: ACE skipped fellows without MaximumLuminance (the retail luminance flag), and since nobody here has it, fellowship kills gave nobody luminance. Solo kills were never affected. Live after the 2026-12-16 13:31 restart |
+| 2026-12-16 | Luminance spent straight from the bank: `SpendLuminance` uses the character's luminance first and takes the rest from the account bank; emote luminance checks (InqInt64Stat AvailableLuminance, 290 checks on 24 NPCs, all of which also spend) count the bank too. `/bank withdraw lum` removed (it was capped by the character's maximum luminance); `/bank deposit lum` still works. Live after the 2026-12-16 13:31 restart |
+| 2026-12-16 | Login message: a chat line on every login with the Discord invite and the patch notes link. Live without a restart |
+| 2026-12-16 | Portal Hub: Ayan Baqur portal, 40 m west of the centre (opposite the Matrix Hive portal). Live after the next restart |
+| 2026-12-16 | Vendor overcharge fix: the Crate of Boxed Augmentation Gems cost 3 Rare Tokens (shown as 1), the Box Of Ten Promissory Notes 4, Dozer's vouchers 200 Salvage Tokens and the Portal Hub Gem 1,500 pyreals. Gem-type items are priced from their per-unit value, which was still the retail one; it now matches the listed price. Live after the next restart |
+| 2026-12-16 | The Oracle sells Diamond Scarabs (7299, 140 pyreals); no player-reachable vendor had them |
+| 2026-12-15 | `/bank deposit` (and `/b d`) also turns Pyreal Peas (8330) into 50,000 pyreals and Gold Peas (8327) into 25,000 each, their item value (vendors pay 60-100% of that; the cheapest shop sells them at exactly that value, so there is no profit loop). One-way: withdrawals still pay coins and notes. Live after the 2026-12-16 13:31 restart |
+| 2026-12-15 | Crystal of Brilliance: Item Spellcraft 700 (it had none, so the resist roll used 0 and players could resist its buffs) and moved to the centre of the main Marketplace hall (cell 016C01BD, 54.9, -35.1). Live after the 2026-12-16 13:31 restart |
+| 2026-12-15 | Vendors using bank pyreals, part 2: the client refused to click Buy when carried pyreals were short, so opening or refreshing a pyreal vendor now tells the client carried + banked pyreals (CoinValue update, display only; the server still counts carried pyreals and takes the rest from the bank). Live after the 19:54 restart |
+| 2026-12-15 | Vendors use banked pyreals: if the pyreals you carry don't cover a purchase, the rest is taken from your account bank (including trade notes you deposited, which the bank holds as pyreals), with a chat message showing the amount and new balance. Vendors with their own currency (Rare Tokens etc.) are unchanged |
+| 2026-12-15 | Crystal of Brilliance also casts level 8 Strength, Endurance, Coordination, Focus, Magic Item, Weapon, Item and Armor Tinkering (Incantation "Other" spells 4324, 4298, 4296, 4304, 4591, 4639, 4565, 4511) after the legendary cantrips; 5 minutes like the rest |
+| 2026-12-15 | Test-only 150-slot Matrix Pack (wcid 100150, green), not sold anywhere; spawn with `/create 100150` to see how the client handles packs over 102 |
+| 2026-12-15 | Matrix Packs raised from 96 to 102 slots, the same as the main pack (ItemsCapacity int 6 = 102, description updated) |
+| 2026-12-15 | Matrix Packs: 96-slot packs on the Oracle for 999,999 pyreals (Value 714,285 × 1.4 markup; was 25 MMDs before testing), clones of the retail Backpack (136) with unused icon colours 0x06001BB2 green, 0x06001BB8 teal, 0x06001BB1 olive, and the normal 0x06001BAF brown; the colour itself comes from PaletteTemplate (int 3) on the pack's ClothingBase 0x1000019B: 8 Green, 77 BlueGreen (teal), 17 Yellow (olive), 21 Gold (brown). Being tested before announcing |
+| 2026-12-15 | Rares lowered: any rare 1 in 1,500 (was 1 in 500), tier 2 1 in 10,000, tier 3 1 in 125,000 (both now set as overall odds), Rare Token 1 in 20,000 (was 1 in 1,000, now its own setting). Tiers 4–6 keep their retail ratio to the base rate. The base rate is live at once; the tier and token odds need the restart |
+| 2026-12-15 | Asheron's Castle attribute respec (Chafulumisa 44950) always free with a 1-day cooldown: quest AttributeReset30Day min_Delta 2592000→86400; after the cooldown she offers the free yes/no instead of the MMD + luminance one |
+| 2026-12-15 | `/fship landblock` (or `/fship lb`): invite every player on your dungeon landblock who isn't in a fellowship; dungeons only, not the Marketplace; leader or open fellowship; skips players ignoring fellowship requests |
+| 2026-12-15 | Whispering "xp" (also "xp?" / "xp!") to anyone in a fellowship joins it with no popup; skipped if the sender is already in a fellowship or the fellowship is full or locked. The whisper is still delivered |
 | 2026-12-15 | `/enl` (and `/enlighten`) enlightenment at level 275, no cap: lose level, skills and skill XP, buffs, fellowship; keep unspent XP, attributes, lum auras, augs, society, quests; +1 all trained skills and +2 vitality each. Modelled on the ACECustom fork's /enlighten (AGPL) without its token/luminance costs |
 | 2026-12-15 | Morpheus sells a Box Of Ten Promissory Notes for 1 Rare Token |
 | 2026-12-15 | Morpheus sells a Crate of Boxed Augmentation Gems for 1 Rare Token; using it gives 5 Boxed Augmentation Gems |
