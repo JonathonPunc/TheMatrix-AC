@@ -7,7 +7,7 @@ src = open('C:/ACClaude/SERVER-CHANGES.md', encoding='utf-8').read()
 players = src[src.index('## What players will notice'):src.index('## Change log (newest first)')].rstrip()
 log = src[src.index('## Change log (newest first)'):src.index('## For the admin')]
 # admin-only / private change-log rows
-SKIP = re.compile(r'duckdns|IP address|127\.0\.0\.1|192\.168|Clean restarts|saves the character immediately|Config\.js|VTank|Virindi|memory|loot profile|shutdown\.request', re.I)
+SKIP = re.compile(r'duckdns|IP address|127\.0\.0\.1|192\.168|Clean restarts|saves the character immediately|Config\.js|VTank|Virindi Tank|memory|loot profile|shutdown\.request', re.I)
 rows = []
 for line in log.splitlines():
     m = re.match(r'\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$', line)
