@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suit search</title>
+<style>
+:root{--bg:#0b0f0c;--panel:#121915;--line:#24332a;--text:#dce9df;--mute:#93a99a;--acc:#4ee07f;--leg:#f0b341;--epic:#b48cff;--maj:#6cb6ff;--miss:#ff7a6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+header{padding:16px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:20px;color:var(--acc)}
+.sub{color:var(--mute);font-size:13px}
+main{display:flex;flex-wrap:wrap;gap:20px;padding:20px 24px}
+#controls{flex:1 1 340px;max-width:440px;display:flex;flex-direction:column;gap:14px}
+#results{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+fieldset{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 14px;margin:0}
+legend{color:var(--acc);font-weight:600;padding:0 6px}
+label{display:inline-flex;gap:6px;align-items:center;margin:2px 12px 2px 0;cursor:pointer}
+select,input[type=text],input[type=number]{background:#0b120e;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+input[type=number]{width:64px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:280px;overflow:auto;margin-top:8px}
+.chip{border:1px solid var(--line);background:#0b120e;color:var(--text);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:30px}
+.chip[aria-pressed=true]{background:var(--acc);color:#04140a;border-color:var(--acc);font-weight:600}
+.chip small{color:var(--mute)}.chip[aria-pressed=true] small{color:#0b3a1c}
+button.go{background:var(--acc);color:#04140a;border:0;border-radius:8px;padding:12px 16px;font:600 15px system-ui;cursor:pointer;min-height:44px}
+button.small{background:#0b120e;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.pickwrap{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:440px}
+.pickhelp{color:var(--mute);font-size:12px;text-align:right;line-height:1.5}
+.pickhelp code{color:var(--text)}
+.pick{position:relative;background:var(--acc);color:#04140a;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer;min-height:44px}
+.pick:focus-within{outline:2px solid #fff}
+body.drag{outline:3px dashed var(--acc);outline-offset:-6px}
+.suit{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px 16px}
+.suit h2{margin:0 0 8px;font-size:16px}
+.summary{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px;color:var(--mute)}
+.summary b{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;color:#0b0f0c}
+.t-Legendary{background:var(--leg)}.t-Epic{background:var(--epic)}.t-Major{background:var(--maj)}.t-Moderate,.t-Minor{background:#9fb3a6}.t-missing{background:var(--miss)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.c span{display:inline-block;margin:0 4px 2px 0;font-size:12px}
+.want{color:var(--acc);font-weight:600}
+.dim{color:var(--mute)}
+.note{color:var(--mute);font-size:12px}
+#excluded{font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Suit search</h1>
+  <span class="sub" id="srcinfo">No inventory loaded yet</span>
+  <div class="pickwrap">
+    <label class="pick">Open your inventory file<input type="file" id="file" accept=".db" aria-describedby="pickhelp" style="position:absolute;left:-9999px"></label>
+    <div class="pickhelp" id="pickhelp">Find it in your Virindi plugins folder:<br><code>VirindiPlugins\VirindiGlobalInventory\_ServerName.db</code><br>Usually <code>C:\Games\VirindiPlugins</code> or <code>C:\Program Files (x86)\VirindiPlugins</code></div>
+  </div>
+</header>
+<main>
+<section id="controls" aria-label="Search options">
+  <fieldset>
+    <legend>Who is wearing it</legend>
+    <label>Character <select id="char"></select></label>
+    <label><input type="checkbox" id="lvl" checked> Skip items above their level</label>
+  </fieldset>
+  <fieldset>
+    <legend>Take items from</legend>
+    <div id="owners"></div>
+    <label><input type="checkbox" id="k-armor" checked> Armor</label>
+    <label><input type="checkbox" id="k-clothing" checked> Clothing and cloaks</label>
+    <label><input type="checkbox" id="k-jewelry" checked> Jewelry</label>
+  </fieldset>
+  <fieldset>
+    <legend>Armor set</legend>
+    <label><select id="set" aria-label="First set"></select></label>
+    <label>Pieces <input type="number" id="setn" min="1" max="9" value="5"></label><br>
+    <label><select id="set2" aria-label="Second set"></select></label>
+    <label>Pieces <input type="number" id="setn2" min="1" max="9" value="4"></label>
+    <div class="note">Two sets at once, for 5/4 or 5/3 splits.</div>
+  </fieldset>
+  <fieldset>
+    <legend>Cantrips wanted</legend>
+    <input type="text" id="cfilter" placeholder="Filter, e.g. invul" aria-label="Filter cantrips" style="width:100%">
+    <div class="chips" id="cantrips"></div>
+    <div style="margin-top:8px;display:flex;gap:8px"><button class="small" id="cclear">Clear</button><span class="note">Number = how many items carry it</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Ratings and armor</legend>
+    <div id="ratings"></div>
+    <label>Armor level weight <input type="range" id="alw" min="0" max="2" step="0.1" value="0.3"></label>
+  </fieldset>
+  <button class="go" id="go">Find suits</button>
+  <div id="excluded"></div>
+</section>
+<section id="results" aria-live="polite">
+  <div class="suit" id="intro">
+    <h2>Start here</h2>
+    <p>Click <b>Open your inventory file</b> (or drop it on this page) and pick your Virindi Global Inventory database. It is in your Virindi plugins folder, for example <code>C:\Games\VirindiPlugins\VirindiGlobalInventory\</code>, named after your server: <code>_ServerName.db</code>.</p>
+    <p class="dim">The file is read right here in your browser. Nothing is uploaded or sent anywhere. Log each character in with Global Inventory running first, so their items are in the file.</p>
+    <p class="dim">Then pick the cantrips you want and click Find suits. The search mixes items from every character you tick and shows who holds each piece.</p>
+  </div>
+</section>
+</main>
+<script>
+let D = null, fams = [], famCount = {};
+const SPELLS = {"2501":"Major Alchemical Prowess","2502":"Major Arcane Prowess","2503":"Major Armor Tinkering Expertise","2504":"Major Light Weapon Aptitude","2505":"Major Missile Weapon Aptitude","2506":"Major Cooking Prowess","2507":"Major Creature Enchantment Aptitude","2508":"Major Missile Weapon Aptitude","2509":"Major Finesse Weapon Aptitude","2510":"Major Deception Prowess","2511":"Major Fealty","2512":"Major Fletching Prowess","2513":"Major Healing Prowess","2514":"Major Impregnability","2515":"Major Invulnerability","2516":"Major Item Enchantment Aptitude","2517":"Major Item Tinkering Expertise","2518":"Major Jumping Prowess","2519":"Major Leadership","2520":"Major Life Magic Aptitude","2521":"Major Lockpick Prowess","2522":"Major Light Weapon Aptitude","2523":"Major Magic Item Tinkering Expertise","2524":"Major Magic Resistance","2525":"Major Mana Conversion Prowess","2526":"Major Monster Attunement","2527":"Major Person Attunement","2528":"Major Light Weapon Aptitude","2529":"Major Sprint","2530":"Major Light Weapon Aptitude","2531":"Major Heavy Weapon Aptitude","2532":"Major Missile Weapon Aptitude","2533":"Major Light Weapon Aptitude","2534":"Major War Magic Aptitude","2535":"Major Weapon Tinkering Expertise","2536":"Minor Alchemical Prowess","2537":"Minor Arcane Prowess","2538":"Minor Armor Tinkering Expertise","2539":"Minor Light Weapon Aptitude","2540":"Minor Missile Weapon Aptitude","2541":"Minor Cooking Prowess","2542":"Minor Creature Enchantment Aptitude","2543":"Minor Missile Weapon Aptitude","2544":"Minor Finesse Weapon Aptitude","2545":"Minor Deception Prowess","2546":"Minor Fealty","2547":"Minor Fletching Prowess","2548":"Minor Healing Prowess","2549":"Minor Impregnability","2550":"Minor Invulnerability","2551":"Minor Item Enchantment Aptitude","2552":"Minor Item Tinkering Expertise","2553":"Minor Jumping Prowess","2554":"Minor Leadership","2555":"Minor Life Magic Aptitude","2556":"Minor Lockpick Prowess","2557":"Minor Light Weapon Aptitude","2558":"Minor Magic Item Tinkering Expertise","2559":"Minor Magic Resistance","2560":"Minor Mana Conversion Prowess","2561":"Minor Monster Attunement","2562":"Minor Person Attunement","2563":"Minor Light Weapon Aptitude","2564":"Minor Sprint","2565":"Minor Light Weapon Aptitude","2566":"Minor Heavy Weapon Aptitude","2567":"Minor Missile Weapon Aptitude","2568":"Minor Light Weapon Aptitude","2569":"Minor War Magic Aptitude","2570":"Minor Weapon Tinkering Expertise","2571":"Major Armor","2572":"Major Coordination","2573":"Major Endurance","2574":"Major Focus","2575":"Major Quickness","2576":"Major Strength","2577":"Major Willpower","2578":"Minor Armor","2579":"Minor Coordination","2580":"Minor Endurance","2581":"Minor Focus","2582":"Minor Quickness","2583":"Minor Strength","2584":"Minor Willpower","2585":"Major Acid Bane","2586":"Major Blood Thirst","2587":"Major Bludgeoning Bane","2588":"Major Defender","2589":"Major Flame Bane","2590":"Major Frost Bane","2591":"Major Heart Thirst","2592":"Major Impenetrability","2593":"Major Piercing Bane","2594":"Major Slashing Bane","2595":"Major Storm Bane","2596":"Major Swift Hunter","2597":"Minor Acid Bane","2598":"Minor Blood Thirst","2599":"Minor Bludgeoning Bane","2600":"Minor Defender","2601":"Minor Flame Bane","2602":"Minor Frost Bane","2603":"Minor Heart Thirst","2604":"Minor Impenetrability","2605":"Minor Piercing Bane","2606":"Minor Slashing Bane","2607":"Minor Storm Bane","2608":"Minor Swift Hunter","2609":"Major Acid Ward","2610":"Major Bludgeoning Ward","2611":"Major Flame Ward","2612":"Major Frost Ward","2613":"Major Piercing Ward","2614":"Major Slashing Ward","2615":"Major Storm Ward","2616":"Minor Acid Ward","2617":"Minor Bludgeoning Ward","2618":"Minor Flame Ward","2619":"Minor Frost Ward","2620":"Minor Piercing Ward","2621":"Minor Slashing Ward","2622":"Minor Storm Ward","2623":"Major Health Gain","2624":"Major Mana Gain","2625":"Major Stamina Gain","2626":"Minor Health Gain","2627":"Minor Mana Gain","2628":"Minor Stamina Gain","2659":"Moderate Coordination","2660":"Moderate Endurance","2661":"Moderate Focus","2662":"Moderate Quickness","2663":"Moderate Strength","2664":"Moderate Willpower","2686":"Moderate Light Weapon Aptitude","2687":"Moderate Missile Weapon Aptitude","2688":"Moderate Missile Weapon Aptitude","2689":"Moderate Finesse Weapon Aptitude","2690":"Moderate Light Weapon Aptitude","2691":"Moderate Mana Conversion Prowess","2692":"Moderate Light Weapon Aptitude","2693":"Moderate Light Weapon Aptitude","2694":"Moderate Heavy Weapon Aptitude","2695":"Moderate Missile Weapon Aptitude","2696":"Moderate Light Weapon Aptitude","2809":"Moderate Arcane Prowess","2810":"Moderate Life Magic Aptitude","2811":"Moderate Magic Resistance","2812":"Moderate War Magic Aptitude","2937":"Moderate Impregnability","2938":"Moderate Invulnerability","2946":"Moderate Creature Magic Aptitude","2975":"Moderate Item Enchantment Aptitude","3048":"Minor Benediction of Immortality","3049":"Minor Closing of the Great Divide","3050":"Minor Mists of Bur","3068":"Minor Ward of Rebirth","3093":"Minor Skin of the Fiazhat","3199":"Minor Hermetic Link","3200":"Major Hermetic Link","3202":"Moderate Hermetic Link","3250":"Major Spirit Thirst","3251":"Minor Spirit Thirst","3377":"Minor Vision Beyond the Grave","3409":"Minor Evil Thirst","3410":"Minor Gift of the Fiazhat","3438":"Minor Eyes Beyond the Mist","3809":"Minor Salvaging Aptitude","3833":"Minor Salvaging Aptitude","3834":"Major Salvaging Aptitude","3955":"Epic Bludgeon Ward","3956":"Epic Piercing Ward","3957":"Epic Slashing Ward","3963":"Epic Coordination","3964":"Epic Focus","3965":"Epic Strength","4019":"Epic Quickness","4020":"Epic Deception Prowess","4226":"Epic Endurance","4227":"Epic Willpower","4232":"Epic Leadership","4660":"Epic Acid Bane","4661":"Epic Blood Thirst","4662":"Epic Bludgeoning Bane","4663":"Epic Defender","4664":"Epic Flame Bane","4665":"Epic Frost Bane","4666":"Epic Heart Thirst","4667":"Epic Impenetrability","4668":"Epic Piercing Bane","4669":"Epic Slashing Bane","4670":"Epic Spirit Thirst","4671":"Epic Storm Bane","4672":"Epic Swift Hunter","4673":"Epic Acid Ward","4674":"Epic Bludgeoning Ward","4675":"Epic Flame Ward","4676":"Epic Frost Ward","4677":"Epic Piercing Ward","4678":"Epic Slashing Ward","4679":"Epic Storm Ward","4680":"Epic Health Gain","4681":"Epic Mana Gain","4682":"Epic Stamina Gain","4683":"Epic Alchemical Prowess","4684":"Epic Arcane Prowess","4685":"Epic Armor Tinkering Expertise","4686":"Epic Light Weapon Aptitude","4687":"Epic Missile Weapon Aptitude","4688":"Epic Cooking Prowess","4689":"Epic Creature Enchantment Aptitude","4690":"Epic Missile Weapon Aptitude","4691":"Epic Finesse Weapon Aptitude","4692":"Epic Fealty","4693":"Epic Fletching Prowess","4694":"Epic Healing Prowess","4695":"Epic Impregnability","4696":"Epic Invulnerability","4697":"Epic Item Enchantment Aptitude","4698":"Epic Item Tinkering Expertise","4699":"Epic Jumping Prowess","4700":"Epic Life Magic Aptitude","4701":"Epic Lockpick Prowess","4702":"Epic Light Weapon Aptitude","4703":"Epic Magic Item Tinkering Expertise","4704":"Epic Magic Resistance","4705":"Epic Mana Conversion Prowess","4706":"Epic Monster Attunement","4707":"Epic Person Attunement","4708":"Epic Salvaging Aptitude","4709":"Epic Light Weapon Aptitude","4710":"Epic Sprint","4711":"Epic Light Weapon Aptitude","4712":"Epic Heavy Weapon Aptitude","4713":"Epic Missile Weapon Aptitude","4714":"Epic Light Weapon Aptitude","4715":"Epic War Magic Aptitude","4911":"Epic Armor","4912":"Epic Weapon Tinkering Expertise","5033":"Epic Item Tinkering Expertise","5034":"Epic Two Handed Combat Aptitude","5069":"Major Item Tinkering Expertise","5070":"Major Two Handed Combat Aptitude","5071":"Minor Item Tinkering Expertise","5072":"Minor Two Handed Combat Aptitude","5073":"Moderate Item Tinkering Expertise","5074":"Moderate Two Handed Combat Aptitude","5427":"Minor Void Magic Aptitude","5428":"Major Void Magic Aptitude","5429":"Epic Void Magic Aptitude","5430":"Moderate Void Magic Aptitude","5883":"Minor Dirty Fighting Prowess","5884":"Minor Dual Wield Aptitude","5885":"Minor Recklessness Prowess","5886":"Minor Shield Aptitude","5887":"Minor Sneak Attack Prowess","5888":"Major Dirty Fighting Prowess","5889":"Major Dual Wield Aptitude","5890":"Major Recklessness Prowess","5891":"Major Shield Aptitude","5892":"Major Sneak Attack Prowess","5893":"Epic Dirty Fighting Prowess","5894":"Epic Dual Wield Aptitude","5895":"Epic Recklessness Prowess","5896":"Epic Shield Aptitude","5897":"Epic Sneak Attack Prowess","5898":"Moderate Dirty Fighting Prowess","5899":"Moderate Dual Wield Aptitude","5900":"Moderate Recklessness Prowess","5901":"Moderate Shield Aptitude","5902":"Moderate Sneak Attack Prowess","6039":"Legendary Weapon Tinkering Expertise","6040":"Legendary Alchemical Prowess","6041":"Legendary Arcane Prowess","6042":"Legendary Armor Tinkering Expertise","6043":"Legendary Light Weapon Aptitude","6044":"Legendary Missile Weapon Aptitude","6045":"Legendary Cooking Prowess","6046":"Legendary Creature Enchantment Aptitude","6047":"Legendary Finesse Weapon Aptitude","6048":"Legendary Deception Prowess","6049":"Legendary Dirty Fighting Prowess","6050":"Legendary Dual Wield Aptitude","6051":"Legendary Fealty","6052":"Legendary Fletching Prowess","6053":"Legendary Healing Prowess","6054":"Legendary Impregnability","6055":"Legendary Invulnerability","6056":"Legendary Item Enchantment Aptitude","6057":"Legendary Item Tinkering Expertise","6058":"Legendary Jumping Prowess","6059":"Legendary Leadership","6060":"Legendary Life Magic Aptitude","6061":"Legendary Lockpick Prowess","6062":"Legendary Magic Item Tinkering Expertise","6063":"Legendary Magic Resistance","6064":"Legendary Mana Conversion Prowess","6065":"Legendary Monster Attunement","6066":"Legendary Person Attunement","6067":"Legendary Recklessness Prowess","6068":"Legendary Salvaging Aptitude","6069":"Legendary Shield Aptitude","6070":"Legendary Sneak Attack Prowess","6071":"Legendary Sprint","6072":"Legendary Heavy Weapon Aptitude","6073":"Legendary Two Handed Combat Aptitude","6074":"Legendary Void Magic Aptitude","6075":"Legendary War Magic Aptitude","6076":"Legendary Stamina Gain","6077":"Legendary Health Gain","6078":"Legendary Mana Gain","6079":"Legendary Storm Ward","6080":"Legendary Acid Ward","6081":"Legendary Bludgeoning Ward","6082":"Legendary Flame Ward","6083":"Legendary Frost Ward","6084":"Legendary Piercing Ward","6085":"Legendary Slashing Ward","6086":"Epic Hermetic Link","6087":"Legendary Hermetic Link","6088":"Legendary Acid Bane","6089":"Legendary Blood Thirst","6090":"Legendary Bludgeoning Bane","6091":"Legendary Defender","6092":"Legendary Flame Bane","6093":"Legendary Frost Bane","6094":"Legendary Heart Thirst","6095":"Legendary Impenetrability","6096":"Legendary Piercing Bane","6097":"Legendary Slashing Bane","6098":"Legendary Spirit Thirst","6099":"Legendary Storm Bane","6100":"Legendary Swift Hunter","6101":"Legendary Willpower","6102":"Legendary Armor","6103":"Legendary Coordination","6104":"Legendary Endurance","6105":"Legendary Focus","6106":"Legendary Quickness","6107":"Legendary Strength","6124":"Epic Summoning Prowess","6125":"Legendary Summoning Prowess","6126":"Major Summoning Prowess","6127":"Minor Summoning Prowess","6128":"Moderate Summoning Prowess"};   // cantrip spell id -> name
+const SETS = {"0":"Invalid","1":"Test","2":"Test2","3":"Unknown3","4":"CarraidasBenediction","5":"NobleRelic","6":"AncientRelic","7":"AlduressaRelic","8":"Ninja","9":"EmpyreanRings","10":"ArmMindHeart","11":"ArmorPerfectLight","12":"ArmorPerfectLight2","13":"Soldiers","14":"Adepts","15":"Archers","16":"Defenders","17":"Tinkers","18":"Crafters","19":"Hearty","20":"Dexterous","21":"Wise","22":"Swift","23":"Hardened","24":"Reinforced","25":"Interlocking","26":"Flameproof","27":"Acidproof","28":"Coldproof","29":"Lightningproof","30":"SocietyArmor","31":"ColosseumClothing","32":"GraveyardClothing","33":"OlthoiClothing","34":"NoobieArmor","35":"AetheriaDefense","36":"AetheriaDestruction","37":"AetheriaFury","38":"AetheriaGrowth","39":"AetheriaVigor","40":"RareDamageResistance","41":"RareDamageBoost","42":"OlthoiArmorDRed","43":"OlthoiArmorCRat","44":"OlthoiArmorCRed","45":"OlthoiArmorDRat","46":"AlduressaRelicUpgrade","47":"AncientRelicUpgrade","48":"NobleRelicUpgrade","49":"CloakAlchemy","50":"CloakArcaneLore","51":"CloakArmorTinkering","52":"CloakAssessPerson","53":"CloakLightWeapons","54":"CloakMissileWeapons","55":"CloakCooking","56":"CloakCreatureEnchantment","57":"CloakCrossbow","58":"CloakFinesseWeapons","59":"CloakDeception","60":"CloakFletching","61":"CloakHealing","62":"CloakItemEnchantment","63":"CloakItemTinkering","64":"CloakLeadership","65":"CloakLifeMagic","66":"CloakLoyalty","67":"CloakMace","68":"CloakMagicDefense","69":"CloakMagicItemTinkering","70":"CloakManaConversion","71":"CloakMeleeDefense","72":"CloakMissileDefense","73":"CloakSalvaging","74":"CloakSpear","75":"CloakStaff","76":"CloakHeavyWeapons","77":"CloakThrownWeapon","78":"CloakTwoHandedCombat","79":"CloakUnarmedCombat","80":"CloakVoidMagic","81":"CloakWarMagic","82":"CloakWeaponTinkering","83":"CloakAssessCreature","84":"CloakDirtyFighting","85":"CloakDualWield","86":"CloakRecklessness","87":"CloakShield","88":"CloakSneakAttack","89":"Ninja_New","90":"CloakSummoning","91":"ShroudedSoul","92":"DarkenedMind","93":"CloudedSpirit","94":"MinorStingingShroudedSoul","95":"MinorSparkingShroudedSoul","96":"MinorSmolderingShroudedSoul","97":"MinorShiveringShroudedSoul","98":"MinorStingingDarkenedMind","99":"MinorSparkingDarkenedMind","100":"MinorSmolderingDarkenedMind","101":"MinorShiveringDarkenedMind","102":"MinorStingingCloudedSpirit","103":"MinorSparkingCloudedSpirit","104":"MinorSmolderingCloudedSpirit","105":"MinorShiveringCloudedSpirit","106":"MajorStingingShroudedSoul","107":"MajorSparkingShroudedSoul","108":"MajorSmolderingShroudedSoul","109":"MajorShiveringShroudedSoul","110":"MajorStingingDarkenedMind","111":"MajorSparkingDarkenedMind","112":"MajorSmolderingDarkenedMind","113":"MajorShiveringDarkenedMind","114":"MajorStingingCloudedSpirit","115":"MajorSparkingCloudedSpirit","116":"MajorSmolderingCloudedSpirit","117":"MajorShiveringCloudedSpirit","118":"BlackfireStingingShroudedSoul","119":"BlackfireSparkingShroudedSoul","120":"BlackfireSmolderingShroudedSoul","121":"BlackfireShiveringShroudedSoul","122":"BlackfireStingingDarkenedMind","123":"BlackfireSparkingDarkenedMind","124":"BlackfireSmolderingDarkenedMind","125":"BlackfireShiveringDarkenedMind","126":"BlackfireStingingCloudedSpirit","127":"BlackfireSparkingCloudedSpirit","128":"BlackfireSmolderingCloudedSpirit","129":"BlackfireShiveringCloudedSpirit","130":"ShimmeringShadowsSet","131":"BrownSocietyLocket","132":"YellowSocietyLocket","133":"RedSocietyBand","134":"GreenSocietyBand","135":"PurpleSocietyBand","136":"BlueSocietyBand","137":"GauntletGarb","138":"ParagonMissile","139":"ParagonCaster","140":"ParagonMelee"};       // equipment set id -> name
+const td = new TextDecoder();
+
+// ---- minimal read-only SQLite reader (tables only) ----
+function readSqlite(buf){
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  if (td.decode(u8.subarray(0, 15)) !== 'SQLite format 3') throw new Error('That is not a SQLite database file.');
+  let ps = dv.getUint16(16); if (ps === 1) ps = 65536;
+  const U = ps - u8[20], X = U - 35, M = Math.floor((U - 12) * 32 / 255) - 23;
+  const pageOff = n => (n - 1) * ps;
+  const vi = (a, o) => { let v = 0; for (let i = 0; i < 8; i++){ const b = a[o+i]; v = v * 128 + (b & 0x7f); if (b < 0x80) return [v, o+i+1]; } return [v * 256 + a[o+8], o+9]; };
+  function payload(o, P){
+    if (P <= X) return u8.subarray(o, o + P);
+    let K = M + ((P - M) % (U - 4)); if (K > X) K = M;
+    const out = new Uint8Array(P); out.set(u8.subarray(o, o + K), 0);
+    let got = K, next = dv.getUint32(o + K), guard = 0;
+    while (got < P && next && guard++ < 100000){ const po = pageOff(next); const n = Math.min(U - 4, P - got); out.set(u8.subarray(po + 4, po + 4 + n), got); got += n; next = dv.getUint32(po); }
+    return out;
+  }
+  function record(p){
+    const pv = new DataView(p.buffer, p.byteOffset, p.byteLength);
+    let [hs, o] = vi(p, 0); const types = [];
+    while (o < hs){ let t; [t, o] = vi(p, o); types.push(t); }
+    let d = hs; const vals = [];
+    for (const t of types){
+      if (t === 0) vals.push(null);
+      else if (t <= 6){ const n = [0,1,2,3,4,6,8][t]; let v;
+        if (n === 8) v = Number(pv.getBigInt64(d)); else { v = p[d] >= 128 ? p[d] - 256 : p[d]; for (let i = 1; i < n; i++) v = v * 256 + p[d+i]; }
+        vals.push(v); d += n; }
+      else if (t === 7){ vals.push(pv.getFloat64(d)); d += 8; }
+      else if (t === 8 || t === 9) vals.push(t - 8);
+      else if (t >= 12){ const n = (t - 12 - (t & 1)) / 2; const sl = p.subarray(d, d + n); vals.push(t & 1 ? td.decode(sl) : sl.slice()); d += n; }
+      else vals.push(null);
+    }
+    return vals;
+  }
+  function walk(root, cb){
+    const stack = [root], seen = new Set();
+    while (stack.length){
+      const pg = stack.pop(); if (seen.has(pg)) continue; seen.add(pg);
+      const base = pageOff(pg), h = pg === 1 ? base + 100 : base, type = u8[h], nc = dv.getUint16(h + 3), hdr = type === 5 ? 12 : 8;
+      for (let i = 0; i < nc; i++){
+        const cp = base + dv.getUint16(h + hdr + 2*i);
+        if (type === 13){ let [P, o] = vi(u8, cp); [, o] = vi(u8, o); cb(record(payload(o, P))); }
+        else if (type === 5) stack.push(dv.getUint32(cp));
+      }
+      if (type === 5) stack.push(dv.getUint32(h + 8));
+    }
+  }
+  const master = []; walk(1, r => master.push(r));
+  return {
+    table(name){
+      const m = master.find(r => r[0] === 'table' && String(r[1]).toLowerCase() === name.toLowerCase());
+      if (!m) return [];
+      const cols = [...String(m[4]).matchAll(/\[(\w+)\]\s+(?:TEXT|INTEGER|BLOB|BOOLEAN|REAL)/gi)].map(x => x[1]);
+      const rows = []; walk(m[3], r => rows.push(Object.fromEntries(cols.map((c, i) => [c, r[i] ?? null]))));
+      return rows;
+    }
+  };
+}
+
+// ---- Global Inventory item blob: counted tables of ints, strings, bools, doubles, int64s, spells ----
+function parseBlob(b){
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let o = 0;
+  const i32 = () => { const x = v.getInt32(o, true); o += 4; return x; };
+  const it = {ints:{}, str:{}, spells:[]};
+  for (let c = i32(); c > 0; c--){ const k = i32(); it.ints[k] = i32(); }
+  for (let c = i32(); c > 0; c--){ const k = i32(); let n = 0, sh = 0, x; do { x = b[o++]; n |= (x & 0x7f) << sh; sh += 7; } while (x >= 0x80); it.str[k] = td.decode(b.subarray(o, o + n)); o += n; }
+  for (let c = i32(); c > 0; c--){ i32(); o += 1; }
+  for (let c = i32(); c > 0; c--){ i32(); o += 8; }
+  for (let c = i32(); c > 0; c--){ i32(); o += 8; }
+  for (let c = i32(); c > 0; c--) it.spells.push(i32());
+  return it;
+}
+const RKEY = {370:'Dmg',371:'DmgResist',372:'Crit',373:'CritResist',374:'CritDmg',375:'CritDmgResist',376:'HealBoost',379:'Vitality'};
+const TIERS = ['Legendary','Epic','Major','Moderate','Minor'];
+function buildData(buf, fileName){
+  const db = readSqlite(buf);
+  const items = [];
+  for (const r of db.table('ObjectData')){
+    if (![2,3,4].includes(r.ObjectClass) || !(r.SerializedData instanceof Uint8Array)) continue;
+    let it; try { it = parseBlob(r.SerializedData); } catch { continue; }
+    const mask = it.ints[0x0D00000E] || 0; if (!mask) continue;
+    const c = [];
+    for (const id of new Set(it.spells)){ const n = SPELLS[id]; if (!n) continue; const t = TIERS.find(t => n.startsWith(t + ' ')); if (t) c.push([t, n.slice(t.length + 1)]); }
+    const r2 = {}; for (const [k, name] of Object.entries(RKEY)) if (it.ints[k]) r2[name] = it.ints[k];
+    const name = r.ObjectName || it.str[1] || '?', long = it.str[16] || '';
+    items.push({o: r.OwnerCharName, n: long.startsWith(name) && long.length < 80 ? long : name, k: ({2:'armor',3:'clothing',4:'jewelry'})[r.ObjectClass],
+      m: mask, al: it.ints[28] || 0, s: SETS[it.ints[265]] || null, c, r: r2, lv: it.ints[158] === 7 ? (it.ints[160] || 0) : 0, w: it.ints[10] ? 1 : 0});
+  }
+  const lv = {}; for (const r of db.table('CharacterInfo')) lv[r.CharName] = r.CharLevel || 0;
+  const chars = [...new Set(items.map(i => i.o))].map(n => ({name: n, level: lv[n] || 0})).sort((a,b) => b.level - a.level || a.name.localeCompare(b.name));
+  return {source: fileName, chars, items};
+}
+
+const TV = {Legendary:4, Epic:3, Major:2, Moderate:1.5, Minor:1};
+const TIER_OF = v => v>=4?'Legendary':v>=3?'Epic':v>=2?'Major':v>=1.5?'Moderate':v>0?'Minor':null;
+const RLABEL = {Dmg:'Damage',DmgResist:'Damage resist',Crit:'Crit',CritResist:'Crit resist',CritDmg:'Crit damage',CritDmgResist:'Crit damage resist',HealBoost:'Heal boost',Vitality:'Vitality'};
+const STEPS = [[0x1,'Head'],[0x200,'Chest'],[0x400,'Abdomen'],[0x800,'Upper arms'],[0x1000,'Lower arms'],[0x20,'Hands'],[0x2000,'Upper legs'],[0x4000,'Lower legs'],[0x100,'Feet'],
+  [0x2,'Shirt (chest)'],[0x4,'Under abdomen'],[0x8,'Shirt (upper arms)'],[0x10,'Shirt (lower arms)'],[0x40,'Pants (upper legs)'],[0x80,'Pants (lower legs)'],
+  [0x8000,'Neck'],[0x10000,'Left wrist'],[0x20000,'Right wrist'],[0x40000,'Left ring'],[0x80000,'Right ring'],[0x4000000,'Trinket'],[0x8000000,'Cloak']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const excluded = new Set();
+// protection cantrips are wanted by default for every character
+const DEFAULT_WANTED = ['Acid Ward','Bludgeoning Ward','Flame Ward','Frost Ward','Piercing Ward','Slashing Ward','Storm Ward'];
+const wanted = new Set();
+
+function setup(data){
+D = data; excluded.clear(); wanted.clear();
+D.items.forEach((it,i) => it.i = i);
+$('srcinfo').textContent = `${D.items.length} wearables from ${D.chars.length} characters (${D.source})`;
+$('char').innerHTML = '';
+for (const c of D.chars) $('char').add(new Option(c.level ? `${c.name} (level ${c.level})` : `${c.name} (level unknown)`, c.name));
+$('owners').innerHTML = D.chars.map(c => `<label><input type="checkbox" class="own" value="${esc(c.name)}" checked> ${esc(c.name)}</label>`).join('') + '<br>';
+const setCounts = {};
+$('set').innerHTML = ''; $('set2').innerHTML = '';
+for (const it of D.items) if (it.s) setCounts[it.s] = (setCounts[it.s]||0)+1;
+for (const id of ['set','set2']){
+  $(id).add(new Option(id === 'set' ? 'No set' : 'No second set', ''));
+  for (const [s,n] of Object.entries(setCounts).sort((a,b)=>b[1]-a[1])) $(id).add(new Option(`${s.replace(/([a-z])([A-Z])/g,'$1 $2')} (${n})`, s));
+}
+famCount = {};
+for (const it of D.items) for (const [t,f] of it.c) famCount[f] = (famCount[f]||0)+1;
+for (const f of DEFAULT_WANTED) if (famCount[f]) wanted.add(f);
+fams = Object.keys(famCount).sort((a,b)=>famCount[b]-famCount[a] || a.localeCompare(b));
+drawChips();
+  // ratings
+  const ratingKeys = Object.keys(RLABEL).filter(k => D.items.some(it => it.r[k]));
+  $('ratings').innerHTML = '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px">' + ratingKeys.map(k =>
+    `<label style="justify-content:space-between;margin:0">${RLABEL[k]} <select class="rat" data-k="${k}" aria-label="${RLABEL[k]} weight">
+       <option value="0">Off</option><option value="0.5">Low</option><option value="1" selected>Normal</option><option value="2">High</option></select></label>`).join('') +
+    '</div><div class="note" style="margin-top:6px">At Normal, 5 rating points are worth one cantrip tier (Epic to Legendary).</div>';
+  $('results').innerHTML = `<p class="dim">Loaded ${D.items.length} wearables. Pick the cantrips you want, then Find suits.</p>`;
+  $('excluded').innerHTML = '';
+}
+function drawChips(){
+  const q = $('cfilter').value.trim().toLowerCase();
+  $('cantrips').innerHTML = fams.filter(f => !q || f.toLowerCase().includes(q) || wanted.has(f))
+    .map(f => `<button class="chip" aria-pressed="${wanted.has(f)}" data-f="${esc(f)}">${esc(f)} <small>${famCount[f]}</small></button>`).join('');
+}
+$('cantrips').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; const f=b.dataset.f; wanted.has(f)?wanted.delete(f):wanted.add(f); drawChips(); });
+$('cfilter').addEventListener('input', drawChips);
+$('cclear').addEventListener('click', () => { wanted.clear(); drawChips(); });
+async function loadFile(f){
+  if (!f) return;
+  try { const data = buildData(await f.arrayBuffer(), f.name);
+    if (!data.items.length) throw new Error('No wearable items found in that file. Is it a Global Inventory .db?');
+    setup(data);
+  } catch (e) { $('results').innerHTML = `<div class="suit"><h2>Could not read that file</h2><p>${esc(e.message || e)}</p></div>`; }
+}
+$('file').addEventListener('change', e => loadFile(e.target.files[0]));
+document.addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag'); });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); });
+document.addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); loadFile(e.dataTransfer.files[0]); });
+function options(){
+  const ch = D.chars.find(c => c.name === $('char').value);
+  return {
+    level: $('lvl').checked && ch && ch.level ? ch.level : 9999,
+    owners: new Set([...document.querySelectorAll('.own:checked')].map(x=>x.value)),
+    kinds: new Set(['armor','clothing','jewelry'].filter(k => $('k-'+k).checked)),
+    set: $('set').value, setN: Math.max(1, +$('setn').value || 5),
+    set2: $('set2').value && $('set2').value !== $('set').value ? $('set2').value : '', setN2: Math.max(1, +$('setn2').value || 4),
+    fams: [...wanted], ratings: Object.fromEntries([...document.querySelectorAll('.rat')].map(x => [x.dataset.k, +x.value])),
+    alw: +$('alw').value,
+  };
+}
+
+function search(o){
+  const fi = new Map(o.fams.map((f,i)=>[f,i])), F = o.fams.length;
+  const pre = D.items.filter(it => o.owners.has(it.o) && o.kinds.has(it.k) && it.lv <= o.level && !excluded.has(it.i)).map(it => ({
+    it,
+    fam: it.c.filter(([t,f]) => fi.has(f)).map(([t,f]) => [fi.get(f), TV[t]]),
+    extra: it.c.filter(([t,f]) => !fi.has(f)).length,
+    set: o.set && it.s === o.set ? 1 : 0,
+    set2: o.set2 && it.s === o.set2 ? 1 : 0,
+    rat: Object.entries(it.r).reduce((a,[k,v]) => a + v*(o.ratings[k]||0), 0),
+    al: it.al || 0,
+  }));
+  const score = s => {
+    let c = 0; for (let i=0;i<F;i++) c += s.best[i];
+    const setPart = (o.set ? Math.min(s.setN, o.setN)*1500 + (s.setN >= o.setN ? 3000 : 0) : 0)
+                  + (o.set2 ? Math.min(s.setN2, o.setN2)*1500 + (s.setN2 >= o.setN2 ? 3000 : 0) : 0);
+    return c*1000 + setPart + s.rat*200 + s.al*o.alw + s.extra*5;
+  };
+  let beam = [{f:0, pick:[], best:new Float32Array(F), setN:0, setN2:0, rat:0, al:0, extra:0, score:0}];
+  const W = 3000;
+  for (const [bit] of STEPS){
+    const cands = pre.filter(p => p.it.m & bit);
+    if (!cands.length) continue;
+    const next = [];
+    for (const s of beam){
+      next.push(s);
+      if (s.f & bit) continue;
+      for (const p of cands){
+        const occ = p.it.k === 'jewelry' ? bit : p.it.m;
+        if (s.f & occ) continue;
+        if (s.pick.some(x => x.p === p)) continue;
+        const best = s.best.slice();
+        for (const [fi2,v] of p.fam) if (v > best[fi2]) best[fi2] = v;
+        const c = {f: s.f|occ, pick: s.pick.concat([{p, bit}]), best, setN: s.setN+p.set, setN2: s.setN2+p.set2, rat: s.rat+p.rat, al: s.al+p.al, extra: s.extra+p.extra};
+        c.score = score(c);
+        next.push(c);
+      }
+    }
+    next.sort((a,b) => b.score - a.score);
+    const seen = new Set(); beam = [];
+    for (const s of next){
+      const key = s.pick.map(x=>x.p.it.i).sort((a,b)=>a-b).join(',');
+      if (seen.has(key)) continue; seen.add(key); beam.push(s);
+      if (beam.length >= W) break;
+    }
+  }
+  // five real alternatives: each must use a different set of armor pieces
+  const top = [], seenArmor = new Set();
+  for (const st of beam){
+    const k = st.pick.filter(x => x.p.it.k === 'armor').map(x => x.p.it.i).sort((a,b)=>a-b).join(',');
+    if (seenArmor.has(k)) continue; seenArmor.add(k); top.push(st);
+    if (top.length === 5) break;
+  }
+  return {top, F};
+}
+
+function render(res, o, ms){
+  if (!res.top.length || !res.top[0].pick.length){ $('results').innerHTML = '<p class="dim">No items match these options.</p>'; return; }
+  const parts = [`<p class="note">Searched in ${ms} ms. Top ${res.top.length} suits, best first. Exclude a piece to see what replaces it.</p>`];
+  res.top.forEach((s, n) => {
+    const tags = o.fams.map((f,i) => { const t = TIER_OF(s.best[i]); return `<span class="tag t-${t||'missing'}">${esc(f)}: ${t||'missing'}</span>`; }).join('');
+    const ownersUsed = [...new Set(s.pick.map(x=>x.p.it.o))].join(', ');
+    const rows = STEPS.map(([bit,label]) => {
+      const x = s.pick.find(x => x.bit === bit); if (!x) return '';
+      const it = x.p.it;
+      const cans = it.c.map(([t,f]) => `<span class="${wanted.has(f)?'want':'dim'}">${t} ${esc(f)}</span>`).join('');
+      const rat = Object.entries(it.r).map(([k,v]) => `${RLABEL[k]||k} ${v}`).join(', ');
+      return `<tr><td>${label}</td><td>${esc(it.n)}${it.s?`<br><span class="dim">${esc(it.s)}</span>`:''}</td><td>${esc(it.o)}${it.w?' <span class="dim">(worn)</span>':''}</td><td>${it.al||''}</td><td class="c">${cans}${rat?`<br><span class="dim">${rat}</span>`:''}</td><td><button class="small" data-x="${it.i}" aria-label="Exclude ${esc(it.n)}">Exclude</button></td></tr>`;
+    }).join('');
+    const ratSum = {}; for (const x of s.pick) for (const [k,v] of Object.entries(x.p.it.r)) ratSum[k]=(ratSum[k]||0)+v;
+    parts.push(`<article class="suit"><h2>Suit ${n+1}</h2>
+      <div class="summary"><span><b>${s.pick.length}</b> pieces</span>${o.set?`<span>${esc(o.set)}: <b>${s.setN}</b> of ${o.setN}</span>`:''}${o.set2?`<span>${esc(o.set2)}: <b>${s.setN2}</b> of ${o.setN2}</span>`:''}<span>AL total <b>${s.al}</b></span>
+      ${Object.entries(ratSum).map(([k,v])=>`<span>${RLABEL[k]||k} <b>${v}</b></span>`).join('')}<span>From: ${esc(ownersUsed)}</span></div>
+      <div class="tags">${tags}</div>
+      <div class="tablewrap"><table><thead><tr><th>Slot</th><th>Item</th><th>Held by</th><th>AL</th><th>Cantrips and ratings</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></article>`);
+  });
+  $('results').innerHTML = parts.join('');
+}
+
+function run(){
+  if (!D){ $('file').click(); return; }
+  const o = options(); const t0 = performance.now();
+  const res = search(o); render(res, o, Math.round(performance.now()-t0));
+  $('excluded').innerHTML = excluded.size ? `${excluded.size} item(s) excluded <button class="small" id="unex">Clear</button>` : '';
+}
+$('go').addEventListener('click', run);
+$('results').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; excluded.add(+b.dataset.x); run(); });
+$('excluded').addEventListener('click', e => { if (e.target.id === 'unex'){ excluded.clear(); run(); } });
+</script>
+</body>
+</html>
