@@ -27,6 +27,9 @@ anywhere, and the page loads nothing from the internet.
 - **Mixes items from all your characters.** Every piece shows who holds it, and
   whether someone is wearing it right now.
 - **Skips items above the wearer's level** (can be turned off).
+- **Skip any slot** you want to keep your own item in, like a rare helm or a
+  favourite ring. Untick the slot under **Slots to fill**; no piece that covers
+  it is used, so sleeves or a coat that reach a skipped slot are left out too.
 - **Two armor sets at once**, each with its own piece count, for 5/4 or 5/3
   splits.
 - **Cantrips:** pick any you want from a filterable list. Each shows how many of
