@@ -8,7 +8,7 @@ You need your own Asheron's Call client and game files.
 ## Features
 
 - **Virindi Tank users:** stamina kits and Prismatic Pea splitting only work with our updated **`gameinfodb.ugd`**. Get it from the TheMatrix Discord (https://discord.gg/xhgpY4Bfs) and replace the one in your `VirindiPlugins\VirindiTank` folder, with the game closed.
-- **Player tools:** [Suit Search v1.2](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/suit-search-v1.2/suit-search.html) builds the best armor suit from everything your characters hold, using your Virindi Global Inventory file (you can skip slots to keep your own pieces). [Weapon Search v1.0](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/weapon-search-v1.0/weapon-search.html) finds your best weapons from the same file, by type, damage type, imbue and spells. [CTank 0.3.1](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/ctank-v0.3.1/CTankSetup.exe) is a Decal plugin with an XP and luminance per hour HUD, a button to post your stats to allegiance chat, and both searches built in ([guide](https://github.com/JonathonPunc/TheMatrix-AC/tree/main/tools/ctank)).
+- **Player tools:** [Suit Search v1.2](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/suit-search-v1.2/suit-search.html) builds the best armor suit from everything your characters hold, using your Virindi Global Inventory file (you can skip slots to keep your own pieces). [Weapon Search v1.0](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/weapon-search-v1.0/weapon-search.html) finds your best weapons from the same file, by type, damage type, imbue and spells. [CTank 0.3.2](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/ctank-v0.3.2/CTankSetup.exe) is a Decal plugin with an XP and luminance per hour HUD, a button to post your stats to allegiance chat, and both searches built in ([guide](https://github.com/JonathonPunc/TheMatrix-AC/tree/main/tools/ctank)).
 
 ### Rates and rules
 | Setting | TheMatrix | Retail / ACE default |
@@ -199,6 +199,7 @@ The game client keeps `/fellow`, `/fellowship`, `/f`, `/g` and `/group` for fell
 
 | Date | Change |
 |---|---|
+| 2026-12-20 | CTank 0.3.2: fixes the on-screen HUD (0.3.0/0.3.1 called Hud.Clear inside BeginRender, so it threw every second and printed the error in chat instead of drawing); the same error now shows in chat at most once a minute |
 | 2026-12-20 | Player tools: Weapon Search v1.0 released (best weapons from the Global Inventory file: type, damage type, imbue, spell filters) and CTank 0.3.1 (Weapon search button, `/ct weapons`) |
 | 2026-12-20 | Training Program: level cap removed from its Portal Hub portal (was level 150 and under; MaxLevel int 87 deleted from wcid 100962). Mouse no longer mentions the cap, and the login message no longer says "level 150 and under" (login message live now). **Portal pending restart** (the hub portal is already spawned) |
 | 2026-12-20 | Unarmed splash fix: it checked for the Unarmed Combat skill, which only old punch weapons use (89 weenies, e.g. Society Katars); modern cestus, knuckles and handwraps use Heavy, Light or Finesse Weapons and never splashed. Now any weapon with a punch attack splashes. **Pending restart** |
