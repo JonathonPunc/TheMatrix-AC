@@ -8,6 +8,7 @@ You need your own Asheron's Call client and game files.
 ## Features
 
 - **Virindi Tank users:** stamina kits and Prismatic Pea splitting only work with our updated **`gameinfodb.ugd`**. Get it from the TheMatrix Discord (https://discord.gg/xhgpY4Bfs) and replace the one in your `VirindiPlugins\VirindiTank` folder, with the game closed.
+- **Player tools:** [Suit Search v1.2](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/suit-search-v1.2/suit-search.html) builds the best armor suit from everything your characters hold, using your Virindi Global Inventory file (you can skip slots to keep your own pieces). [CTank 0.3.0](https://github.com/JonathonPunc/TheMatrix-AC/releases/download/ctank-v0.3.0/CTankSetup.exe) is a Decal plugin with an XP and luminance per hour HUD, a button to post your stats to allegiance chat, and the suit search built in ([guide](https://github.com/JonathonPunc/TheMatrix-AC/tree/main/tools/ctank)).
 
 ### Rates and rules
 | Setting | TheMatrix | Retail / ACE default |
@@ -198,6 +199,7 @@ The game client keeps `/fellow`, `/fellowship`, `/f`, `/g` and `/group` for fell
 
 | Date | Change |
 |---|---|
+| 2026-12-20 | Player tools released on GitHub: Suit Search v1.2 (per-slot skip, Bane cantrips removed) and CTank 0.3.0 (stats HUD Decal plugin, automation removed, one-file installer CTankSetup.exe with the suit search built in) |
 | 2026-12-20 | Unarmed splash: every strike of a weapon that uses Unarmed Combat also hits the nearest other monster within 2 m (any direction) for 75% damage. The splash hit rolls its own evade, armor and resistances and can crit; it never hits players or pets. Bare fists don't splash. Live after the 2026-12-20 08:25 restart |
 | 2026-12-20 | Melee watchdog: when a melee attack got stuck (a walk to a target blocked by a crowd waits up to 15 s, a charge that never completes waits until the target dies, or a swing that never finished), every new click was silently ignored: the power bar filled and no attack happened. Now a click while the attack has made no progress for 2 s (10 s mid-swing) clears the stuck attack and starts a new one (logged as "melee watchdog"). An old, replaced walk-to no longer cancels the newer attack. Live after the 2026-12-20 08:25 restart |
 | 2026-12-20 | Pathwarden Chest: its 4 retail Packs (24 slots) replaced by the 4 Matrix Packs (102 slots), one of each colour (Green, Teal, Olive, Brown). Live after the 2026-12-20 08:25 restart |
