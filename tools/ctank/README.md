@@ -8,10 +8,10 @@ from scratch and shares no code with VTank. It automates nothing; keep using VTa
 - **On-screen HUD:** a dark panel with green text over the game, showing XP/hour and luminance/hour (last 10 minutes),
   XP and luminance this session, time to your next level at this rate, and how long the session has run.
 - **Decal window** with the same numbers and buttons: **Post stats**, **To /a** (pick the channel), **Auto**
-  (auto-post every 15, 30 or 60 minutes), **HUD** on/off, **Reset** and **Suit builder**.
+  (auto-post every 15, 30 or 60 minutes), **HUD** on/off, **Reset**, **Suit builder** and **Weapon search**.
 - **Post your stats** to allegiance chat, or fellowship or patron chat.
-- **Suit builder:** opens the [suit search](../suit-search) (built into CTank) in your browser, and tells you where your
-  Virindi Global Inventory file is.
+- **Suit builder** and **Weapon search:** open the [suit search](../suit-search) and the [weapon search](../weapon-search)
+  (both built into CTank) in your browser, and tell you where your Virindi Global Inventory file is.
 
 Luminance per hour works on TheMatrix, which reports the luminance you bank. On other servers it shows `-`.
 XP per hour counts unassigned XP, so it keeps working at the level cap.
@@ -40,5 +40,6 @@ Needs Decal 3.0 (and the .NET Framework 4.8 that comes with Windows 10 and 11).
 | `/ct hud [on\|off]` | show or hide the on-screen panel |
 | `/ct hud pos <x> <y>` | move the panel (pixels from the top left of the game window) |
 | `/ct suits` | open the suit builder |
+| `/ct weapons` | open the weapon search |
 | `/ct reset` | start the meters over |
 | `/ct help`, `/ct version` | help and version |
