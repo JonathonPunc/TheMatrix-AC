@@ -7,6 +7,8 @@ You need your own Asheron's Call client and game files.
 
 ## Features
 
+- **Virindi Tank users:** stamina kits and Prismatic Pea splitting only work with our updated **`gameinfodb.ugd`**. Get it from the TheMatrix Discord (https://discord.gg/xhgpY4Bfs) and replace the one in your `VirindiPlugins\VirindiTank` folder, with the game closed.
+
 ### Rates and rules
 | Setting | TheMatrix | Retail / ACE default |
 |---|---|---|
