@@ -7,8 +7,12 @@ from scratch and shares no code with VTank. It automates nothing; keep using VTa
 
 - **On-screen HUD:** a dark panel with green text over the game, showing XP/hour and luminance/hour (last 10 minutes),
   XP and luminance this session, time to your next level at this rate, and how long the session has run.
+  - **Drag it** anywhere with the left mouse button.
+  - **Pin it** with the small box in its top right corner (filled = pinned, hollow = movable). When pinned it stays put
+    and clicks on it go through to the game.
+  - Its **Reset** button starts the meters over.
 - **Decal window** with the same numbers and buttons: **Post stats**, **To /a** (pick the channel), **Auto**
-  (auto-post every 15, 30 or 60 minutes), **HUD** on/off, **Reset**, **Suit builder** and **Weapon search**.
+  (auto-post every 15, 30 or 60 minutes), **HUD** on/off, **Pin**, **Reset**, **Suit builder** and **Weapon search**.
 - **Post your stats** to allegiance chat, or fellowship or patron chat.
 - **Suit builder** and **Weapon search:** open the [suit search](../suit-search) and the [weapon search](../weapon-search)
   (both built into CTank) in your browser, and tell you where your Virindi Global Inventory file is.
@@ -38,7 +42,8 @@ Needs Decal 3.0 (and the .NET Framework 4.8 that comes with Windows 10 and 11).
 | `/ct channel a\|f\|p` | where Post and auto-post go |
 | `/ct autopost <minutes>\|off` | post automatically every 5 to 600 minutes |
 | `/ct hud [on\|off]` | show or hide the on-screen panel |
-| `/ct hud pos <x> <y>` | move the panel (pixels from the top left of the game window) |
+| `/ct hud pin`, `/ct hud unpin` | lock the panel in place, or let it be dragged |
+| `/ct hud pos <x> <y>` | move the panel to an exact spot (pixels from the top left of the game window) |
 | `/ct suits` | open the suit builder |
 | `/ct weapons` | open the weapon search |
 | `/ct reset` | start the meters over |
