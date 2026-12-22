@@ -57,6 +57,10 @@ anywhere, and the page loads nothing from the internet.
   Epic or missing, plus set counts, total AL and rating totals.
 - **Exclude** any piece to see what replaces it.
 
+## Item finder
+
+Below **Find suits** is the **Item finder**. Pick a rating (Damage, Crit damage, Vitality and so on) and a minimum, for example Damage at least 5, then click **Find items**. It lists every item that has at least that much of the rating, from the characters ticked under **Take items from**. Each row shows the slot, who holds the item, its wield level and its other ratings and cantrips. Search strings for each character are listed underneath.
+
 ## Limits
 
 - The search is fast but not exhaustive, so it can occasionally miss a slightly

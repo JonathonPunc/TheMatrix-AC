@@ -102,6 +102,13 @@ td.c span{display:inline-block;margin:0 4px 2px 0;font-size:12px}
   </fieldset>
   <button class="go" id="go">Find suits</button>
   <div id="excluded"></div>
+  <fieldset style="margin-top:14px">
+    <legend>Item finder</legend>
+    <div class="note">Lists every item with at least this much of a rating, from the characters ticked under Take items from.</div>
+    <label><select id="frat" aria-label="Rating to find"></select></label>
+    <label>At least <input type="number" id="fmin" min="1" max="99" value="5" style="width:4em"></label>
+    <div style="margin-top:6px"><button class="small" id="fgo">Find items</button></div>
+  </fieldset>
 </section>
 <section id="results" aria-live="polite">
   <div class="suit" id="intro">
@@ -282,6 +289,7 @@ drawChips();
     `<label style="justify-content:space-between;margin:0">${RLABEL[k]} <select class="rat" data-k="${k}" aria-label="${RLABEL[k]} weight">
        <option value="0">Off</option><option value="0.5">Low</option><option value="1" selected>Normal</option><option value="2">High</option></select></label>`).join('') +
     '</div><div class="note" style="margin-top:6px">At Normal, 5 rating points are worth one cantrip tier (Epic to Legendary).</div>';
+  $('frat').innerHTML = ratingKeys.map(k => `<option value="${k}">${RLABEL[k]}</option>`).join('') || '<option value="">No ratings found</option>';
   $('results').innerHTML = `<p class="dim">Loaded ${D.items.length} wearables. Pick the cantrips you want, then Find suits.</p>`;
   $('excluded').innerHTML = '';
 }
@@ -419,6 +427,32 @@ function run(){
   $('excluded').innerHTML = excluded.size ? `${excluded.size} item(s) excluded <button class="small" id="unex">Clear</button>` : '';
 }
 $('go').addEventListener('click', run);
+// item finder: every item with at least N of one rating
+function slotNames(it){
+  const names = STEPS.filter(([b]) => it.m & b).map(([,l]) => l.replace(/^(Left|Right) (wrist|ring)$/, (x,a,w) => w[0].toUpperCase() + w.slice(1)));
+  return [...new Set(names)].join(', ');
+}
+function findItems(){
+  if (!D){ $('file').click(); return; }
+  const k = $('frat').value, min = Math.max(1, +$('fmin').value || 1);
+  if (!k){ $('results').innerHTML = '<p class="dim">None of your items carry a rating.</p>'; return; }
+  const owners = new Set([...document.querySelectorAll('.own:checked')].map(x=>x.value));
+  const hits = D.items.filter(it => owners.has(it.o) && (it.r[k]||0) >= min)
+    .sort((a,b) => b.r[k] - a.r[k] || a.o.localeCompare(b.o) || a.n.localeCompare(b.n));
+  if (!hits.length){ $('results').innerHTML = `<p class="dim">No items with ${esc(RLABEL[k])} ${min} or more on the ticked characters.</p>`; return; }
+  const rows = hits.map(it => {
+    const cans = it.c.map(([t,f]) => `<span class="dim">${t} ${esc(f)}</span>`).join('');
+    const rat = Object.entries(it.r).map(([rk,v]) => rk === k ? `<b>${RLABEL[rk]||rk} ${v}</b>` : `${RLABEL[rk]||rk} ${v}`).join(', ');
+    return `<tr><td><b>${esc(it.n)}</b>${it.d?`<br><span class="dim">Appraises as ${esc(it.d)}</span>`:''}${it.s?`<br><span class="dim">${esc(it.s.replace(/([a-z])([A-Z])/g,'$1 $2'))} set</span>`:''}</td><td>${esc(slotNames(it))}</td><td>${esc(it.o)}${it.w?' <span class="dim">(worn)</span>':''}</td><td>${it.lv||''}</td><td class="c">${rat}${cans?`<br>${cans}`:''}</td></tr>`;
+  }).join('');
+  const byOwner = [...new Set(hits.map(it => it.o))];
+  $('results').innerHTML = `<article class="suit"><h2>${hits.length} item${hits.length>1?'s':''} with ${esc(RLABEL[k])} ${min}+</h2>
+    <div class="tablewrap"><table><thead><tr><th>Item</th><th>Slot</th><th>Held by</th><th>Wield level</th><th>Ratings and cantrips</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="search"><b>Search strings</b> <span class="dim">(item names joined with |, for a search box that takes regular expressions)</span>
+    ${byOwner.map(owner => { const str = searchString(hits.filter(it => it.o === owner).map(it => it.n));
+      return `<div class="srow"><span class="sowner">${esc(owner)}</span><input readonly value="${esc(str)}" aria-label="Search string for ${esc(owner)}"><button class="small" data-copy="${esc(str)}">Copy</button></div>`; }).join('')}</div></article>`;
+}
+$('fgo').addEventListener('click', findItems);
 $('results').addEventListener('click', e => {
   const c = e.target.closest('[data-copy]');
   if (c){ const done = () => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1500); };
