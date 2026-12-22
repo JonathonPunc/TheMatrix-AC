@@ -36,7 +36,8 @@ its corner closes it.
 1. Put the item (armor or weapon) and the salvage bags in your pack. Select the item and click **Add selected item**.
 2. Check the **Salvage** material (change it with the arrows). It starts on the usual one for the item: Steel on armor,
    Iron on melee weapons, Mahogany on bows and crossbows, Green Garnet (or Brass) on casters. It only offers tinkering
-   salvage you carry, with how many bags.
+   salvage you carry, with how many bags. Tick **Salvage is right** beside it to confirm: Start only works once it's
+   ticked, and changing the item or the salvage clears it.
 3. Set the **Minimum %** (default 99.5) and **Stop at** (the tink count to stop at, up to the server's cap of 12) with the arrows.
 4. Click **Start**. Before every tink it picks the bag to use: the lowest-workmanship bag that still reaches your
    minimum, so the better bags are kept for the harder tinks (foolproof bags only when nothing else reaches it).
