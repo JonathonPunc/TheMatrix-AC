@@ -45,6 +45,8 @@ th{color:var(--mute);font-weight:500}
 td.c span{display:inline-block;margin:0 4px 2px 0;font-size:12px}
 .want{color:var(--acc);font-weight:600}
 .dim{color:var(--mute)}
+.search{margin-top:10px}.srow{display:flex;gap:8px;align-items:center;margin-top:6px}.sowner{min-width:90px}
+.srow input{flex:1;min-width:0;background:#0b120e;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:12px ui-monospace,monospace}
 .note{color:var(--mute);font-size:12px}
 #excluded{font-size:12px;color:var(--mute)}
 </style>
@@ -188,6 +190,21 @@ function parseBlob(b){
 }
 const RKEY = {370:'Dmg',371:'DmgResist',372:'Crit',373:'CritResist',374:'CritDmg',375:'CritDmgResist',376:'HealBoost',379:'Vitality'};
 const TIERS = ['Legendary','Epic','Major','Moderate','Minor'];
+// material id -> the name the game puts in front of the item ("Gold Ring"); spelling as on the salvage bags
+const MATERIALS = ['', 'Ceramic','Porcelain','Cloth','Linen','Satin','Silk','Velvet','Wool','Gem','Agate','Amber','Amethyst','Aquamarine','Azurite',
+  'Black Garnet','Black Opal','Bloodstone','Carnelian','Citrine','Diamond','Emerald','Fire Opal','Green Garnet','Green Jade','Hematite','Imperial Topaz',
+  'Jet','Lapis Lazuli','Lavender Jade','Malachite','Moonstone','Onyx','Opal','Peridot','Red Garnet','Red Jade','Rose Quartz','Ruby','Sapphire',
+  'Smoky Quartz','Sunstone','Tiger Eye','Tourmaline','Turquoise','White Jade','White Quartz','White Sapphire','Yellow Garnet','Yellow Topaz','Zircon',
+  'Ivory','Leather','Armoredillo Hide','Gromnie Hide','Reedshark Hide','Metal','Brass','Bronze','Copper','Gold','Iron','Pyreal','Silver','Steel',
+  'Stone','Alabaster','Granite','Marble','Obsidian','Sandstone','Serpentine','Wood','Ebony','Mahogany','Oak','Pine','Teak'];
+// the item's name as the game shows it: material first, like the server's GetNameWithMaterial
+function gameName(name, matId){
+  const mat = MATERIALS[matId] || '';
+  if (!mat) return name;
+  return `${mat} ${name.replace(mat, '').replace(/\s+/g, ' ').trim()}`;
+}
+// regex-style search string: names joined with |, regex characters escaped
+const searchString = names => [...new Set(names)].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
 function buildData(buf, fileName){
   const db = readSqlite(buf);
   const items = [];
@@ -198,7 +215,7 @@ function buildData(buf, fileName){
     const c = [];
     for (const id of new Set(it.spells)){ const n = SPELLS[id]; if (!n) continue; const t = TIERS.find(t => n.startsWith(t + ' ')); if (t) c.push([t, n.slice(t.length + 1)]); }
     const r2 = {}; for (const [k, name] of Object.entries(RKEY)) if (it.ints[k]) r2[name] = it.ints[k];
-    const name = r.ObjectName || it.str[1] || '?', long = it.str[16] || '';
+    const name = gameName(r.ObjectName || it.str[1] || '?', it.ints[131] || 0), long = it.str[16] || '';
     items.push({o: r.OwnerCharName, n: name, d: long && long !== name && long.length < 80 ? long : '', k: ({2:'armor',3:'clothing',4:'jewelry'})[r.ObjectClass],
       m: mask, al: it.ints[28] || 0, s: SETS[it.ints[265]] || null, c, r: r2, lv: it.ints[158] === 7 ? (it.ints[160] || 0) : 0, w: it.ints[10] ? 1 : 0});
   }
@@ -361,7 +378,10 @@ function render(res, o, ms){
       <div class="summary"><span><b>${s.pick.length}</b> pieces</span>${o.skip?`<span>${STEPS.filter(([b])=>o.skip&b).length} slot(s) skipped</span>`:''}${o.set?`<span>${esc(o.set)}: <b>${s.setN}</b> of ${o.setN}</span>`:''}${o.set2?`<span>${esc(o.set2)}: <b>${s.setN2}</b> of ${o.setN2}</span>`:''}<span>AL total <b>${s.al}</b></span>
       ${Object.entries(ratSum).map(([k,v])=>`<span>${RLABEL[k]||k} <b>${v}</b></span>`).join('')}<span>From: ${esc(ownersUsed)}</span></div>
       <div class="tags">${tags}</div>
-      <div class="tablewrap"><table><thead><tr><th>Slot</th><th>Item</th><th>Held by</th><th>AL</th><th>Cantrips and ratings</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></article>`);
+      <div class="tablewrap"><table><thead><tr><th>Slot</th><th>Item</th><th>Held by</th><th>AL</th><th>Cantrips and ratings</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="search"><b>Search strings</b> <span class="dim">(item names joined with |, for a search box that takes regular expressions)</span>
+      ${[...new Set(s.pick.map(x=>x.p.it.o))].map(owner => { const str = searchString(s.pick.filter(x=>x.p.it.o===owner).map(x=>x.p.it.n));
+        return `<div class="srow"><span class="sowner">${esc(owner)}</span><input readonly value="${esc(str)}" aria-label="Search string for ${esc(owner)}"><button class="small" data-copy="${esc(str)}">Copy</button></div>`; }).join('')}</div></article>`);
   });
   $('results').innerHTML = parts.join('');
 }
@@ -373,7 +393,13 @@ function run(){
   $('excluded').innerHTML = excluded.size ? `${excluded.size} item(s) excluded <button class="small" id="unex">Clear</button>` : '';
 }
 $('go').addEventListener('click', run);
-$('results').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; excluded.add(+b.dataset.x); run(); });
+$('results').addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]');
+  if (c){ const done = () => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1500); };
+    const inp = c.previousElementSibling; inp.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(done, () => { document.execCommand('copy'); done(); }); else { document.execCommand('copy'); done(); }
+    return; }
+  const b = e.target.closest('[data-x]'); if (!b) return; excluded.add(+b.dataset.x); run(); });
 $('excluded').addEventListener('click', e => { if (e.target.id === 'unex'){ excluded.clear(); run(); } });
 </script>
 </body>

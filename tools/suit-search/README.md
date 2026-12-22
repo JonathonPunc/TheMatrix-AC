@@ -26,6 +26,10 @@ anywhere, and the page loads nothing from the internet.
 
 - **Mixes items from all your characters.** Every piece shows who holds it, and
   whether someone is wearing it right now.
+- **Names as the game shows them**, material first ("Gold Ring", "Silk Bandana").
+- **A search string per character** for each suit: the pieces that character holds,
+  joined with `|`, with a Copy button. Paste it into a search box that takes regular
+  expressions to find those pieces on your mule.
 - **Skips items above the wearer's level** (can be turned off).
 - **Skip any slot** you want to keep your own item in, like a rare helm or a
   favourite ring. Untick the slot under **Slots to fill**; no piece that covers
