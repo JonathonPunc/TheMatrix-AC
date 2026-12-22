@@ -34,6 +34,13 @@ anywhere, and the page loads nothing from the internet.
 - **Skip any slot** you want to keep your own item in, like a rare helm or a
   favourite ring. Untick the slot under **Slots to fill**; no piece that covers
   it is used, so sleeves or a coat that reach a skipped slot are left out too.
+- **Cut armor down to one slot.** Loot armor that covers several slots can be
+  cut with the reduction tools, and the search does this for you: a coat becomes
+  a breastplate, sleeves become pauldrons or vambraces, and leggings become a
+  girth, tassets or greaves. When a suit uses a cut piece, its row says
+  **Cut down to ... only** and names the tool (Armor Main, Lower or Middle
+  Reduction Tool). Untick **Allow cutting armor down to one slot** to keep every
+  piece whole.
 - **Two armor sets at once**, each with its own piece count, for 5/4 or 5/3
   splits.
 - **Cantrips:** pick any you want from a filterable list. Each shows how many of

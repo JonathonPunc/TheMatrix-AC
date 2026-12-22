@@ -79,6 +79,7 @@ td.c span{display:inline-block;margin:0 4px 2px 0;font-size:12px}
     <div class="note">Untick a slot to skip it, for example where you already wear a rare or a piece you want to keep. No item that covers a skipped slot is used.</div>
     <div id="slots"></div>
     <div style="margin-top:6px"><button class="small" id="slotsall">Fill all slots</button></div>
+    <label style="margin-top:8px"><input type="checkbox" id="cut" checked> Allow cutting armor down to one slot (reduction tools): a coat to a breastplate, sleeves to pauldrons or vambraces, leggings to a girth, tassets or greaves. Loot armor only.</label>
   </fieldset>
   <fieldset>
     <legend>Armor set</legend>
@@ -217,7 +218,7 @@ function buildData(buf, fileName){
     const r2 = {}; for (const [k, name] of Object.entries(RKEY)) if (it.ints[k]) r2[name] = it.ints[k];
     const name = gameName(r.ObjectName || it.str[1] || '?', it.ints[131] || 0), long = it.str[16] || '';
     items.push({o: r.OwnerCharName, n: name, d: long && long !== name && long.length < 80 ? long : '', k: ({2:'armor',3:'clothing',4:'jewelry'})[r.ObjectClass],
-      m: mask, al: it.ints[28] || 0, s: SETS[it.ints[265]] || null, c, r: r2, lv: it.ints[158] === 7 ? (it.ints[160] || 0) : 0, w: it.ints[10] ? 1 : 0});
+      m: mask, wk: it.ints[105] || 0, al: it.ints[28] || 0, s: SETS[it.ints[265]] || null, c, r: r2, lv: it.ints[158] === 7 ? (it.ints[160] || 0) : 0, w: it.ints[10] ? 1 : 0});
   }
   const lv = {}; for (const r of db.table('CharacterInfo')) lv[r.CharName] = r.CharLevel || 0;
   const chars = [...new Set(items.map(i => i.o))].map(n => ({name: n, level: lv[n] || 0})).sort((a,b) => b.level - a.level || a.name.localeCompare(b.name));
@@ -230,6 +231,25 @@ const RLABEL = {Dmg:'Damage',DmgResist:'Damage resist',Crit:'Crit',CritResist:'C
 const STEPS = [[0x1,'Head'],[0x200,'Chest'],[0x400,'Abdomen'],[0x800,'Upper arms'],[0x1000,'Lower arms'],[0x20,'Hands'],[0x2000,'Upper legs'],[0x4000,'Lower legs'],[0x100,'Feet'],
   [0x2,'Shirt (chest)'],[0x4,'Under abdomen'],[0x8,'Shirt (upper arms)'],[0x10,'Shirt (lower arms)'],[0x40,'Pants (upper legs)'],[0x80,'Pants (lower legs)'],
   [0x8000,'Neck'],[0x10000,'Left wrist'],[0x20000,'Right wrist'],[0x40000,'Left ring'],[0x80000,'Right ring'],[0x4000000,'Trinket'],[0x8000000,'Cloak']];
+// Armor reduction (tailoring): loot armor (it has a workmanship) that covers several armor slots can be cut down to one.
+// Same rules as the server (ACE Tailoring.TailorReduceArmor), by tool:
+//   Main:   covers chest -> chest; else upper arms -> upper arms; else abdomen -> abdomen
+//   Lower:  never on chest pieces; upper arms -> lower arms; else upper legs -> lower legs; else lower legs + feet -> feet
+//   Middle: upper legs -> upper legs
+// So a coat becomes a breastplate only, sleeves become pauldrons or vambraces, leggings become a girth, tassets or greaves.
+const ARMOR_BITS = 0x200|0x400|0x800|0x1000|0x2000|0x4000|0x100;
+const TOOL = {main:'Armor Main Reduction Tool', lower:'Armor Lower Reduction Tool', middle:'Armor Middle Reduction Tool'};
+function reductions(it){
+  const m = it.m & ARMOR_BITS;
+  if (it.k !== 'armor' || !it.wk || (m & (m - 1)) === 0) return [];   // not loot armor, or already one slot
+  const r = [];
+  if (m & 0x200) r.push([0x200, 'main']); else if (m & 0x800) r.push([0x800, 'main']); else if (m & 0x400) r.push([0x400, 'main']);
+  if (!(m & 0x200)){
+    if (m & 0x800) r.push([0x1000, 'lower']); else if (m & 0x2000) r.push([0x4000, 'lower']); else if ((m & 0x4000) && (m & 0x100)) r.push([0x100, 'lower']);
+  }
+  if (m & 0x2000) r.push([0x2000, 'middle']);
+  return r;
+}
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const excluded = new Set();
@@ -299,6 +319,7 @@ function options(){
     set2: $('set2').value && $('set2').value !== $('set').value ? $('set2').value : '', setN2: Math.max(1, +$('setn2').value || 4),
     fams: [...wanted], ratings: Object.fromEntries([...document.querySelectorAll('.rat')].map(x => [x.dataset.k, +x.value])),
     alw: +$('alw').value,
+    cut: $('cut').checked,
     skip: [...document.querySelectorAll('.slot:not(:checked)')].reduce((a,x) => a | +x.value, 0),
   };
 }
@@ -313,6 +334,7 @@ function search(o){
     set2: o.set2 && it.s === o.set2 ? 1 : 0,
     rat: Object.entries(it.r).reduce((a,[k,v]) => a + v*(o.ratings[k]||0), 0),
     al: it.al || 0,
+    cut: o.cut ? reductions(it) : [],
   }));
   const score = s => {
     let c = 0; for (let i=0;i<F;i++) c += s.best[i];
@@ -324,19 +346,23 @@ function search(o){
   let beam = [{f:o.skip, pick:[], best:new Float32Array(F), setN:0, setN2:0, rat:0, al:0, extra:0, score:0}];
   const W = 3000;
   for (const [bit] of STEPS){
-    const cands = pre.filter(p => p.it.m & bit);
+    // each candidate: the whole piece (it covers this slot), or the piece cut down to just this slot
+    const cands = [];
+    for (const p of pre){
+      if (p.it.m & bit) cands.push([p, p.it.k === 'jewelry' ? bit : p.it.m, null]);
+      for (const [b, tool] of p.cut) if (b === bit && p.it.m !== b) cands.push([p, b, tool]);
+    }
     if (!cands.length) continue;
     const next = [];
     for (const s of beam){
       next.push(s);
       if (s.f & bit) continue;
-      for (const p of cands){
-        const occ = p.it.k === 'jewelry' ? bit : p.it.m;
+      for (const [p, occ, tool] of cands){
         if (s.f & occ) continue;
         if (s.pick.some(x => x.p === p)) continue;
         const best = s.best.slice();
         for (const [fi2,v] of p.fam) if (v > best[fi2]) best[fi2] = v;
-        const c = {f: s.f|occ, pick: s.pick.concat([{p, bit}]), best, setN: s.setN+p.set, setN2: s.setN2+p.set2, rat: s.rat+p.rat, al: s.al+p.al, extra: s.extra+p.extra};
+        const c = {f: s.f|occ, pick: s.pick.concat([{p, bit, tool}]), best, setN: s.setN+p.set, setN2: s.setN2+p.set2, rat: s.rat+p.rat, al: s.al+p.al, extra: s.extra+p.extra};
         c.score = score(c);
         next.push(c);
       }
@@ -344,7 +370,7 @@ function search(o){
     next.sort((a,b) => b.score - a.score);
     const seen = new Set(); beam = [];
     for (const s of next){
-      const key = s.pick.map(x=>x.p.it.i).sort((a,b)=>a-b).join(',');
+      const key = s.pick.map(x=>x.p.it.i+(x.tool?'/'+x.bit:'')).sort().join(',');
       if (seen.has(key)) continue; seen.add(key); beam.push(s);
       if (beam.length >= W) break;
     }
@@ -371,7 +397,7 @@ function render(res, o, ms){
       const it = x.p.it;
       const cans = it.c.map(([t,f]) => `<span class="${wanted.has(f)?'want':'dim'}">${t} ${esc(f)}</span>`).join('');
       const rat = Object.entries(it.r).map(([k,v]) => `${RLABEL[k]||k} ${v}`).join(', ');
-      return `<tr><td>${label}</td><td><b>${esc(it.n)}</b>${it.d?`<br><span class="dim">Appraises as ${esc(it.d)}</span>`:''}${it.s?`<br><span class="dim">${esc(it.s.replace(/([a-z])([A-Z])/g,'$1 $2'))} set</span>`:''}</td><td>${esc(it.o)}${it.w?' <span class="dim">(worn)</span>':''}</td><td>${it.al||''}</td><td class="c">${cans}${rat?`<br><span class="dim">${rat}</span>`:''}</td><td><button class="small" data-x="${it.i}" aria-label="Exclude ${esc(it.n)}">Exclude</button></td></tr>`;
+      return `<tr><td>${label}</td><td><b>${esc(it.n)}</b>${x.tool?`<br><span class="want">Cut down to ${esc(label.toLowerCase())} only: ${TOOL[x.tool]}</span>`:''}${it.d?`<br><span class="dim">Appraises as ${esc(it.d)}</span>`:''}${it.s?`<br><span class="dim">${esc(it.s.replace(/([a-z])([A-Z])/g,'$1 $2'))} set</span>`:''}</td><td>${esc(it.o)}${it.w?' <span class="dim">(worn)</span>':''}</td><td>${it.al||''}</td><td class="c">${cans}${rat?`<br><span class="dim">${rat}</span>`:''}</td><td><button class="small" data-x="${it.i}" aria-label="Exclude ${esc(it.n)}">Exclude</button></td></tr>`;
     }).join('');
     const ratSum = {}; for (const x of s.pick) for (const [k,v] of Object.entries(x.p.it.r)) ratSum[k]=(ratSum[k]||0)+v;
     parts.push(`<article class="suit"><h2>Suit ${n+1}</h2>
