@@ -45,6 +45,8 @@ th{color:var(--mute);font-weight:500}
 td.c span{display:inline-block;margin:0 4px 2px 0;font-size:12px}
 .want{color:var(--acc);font-weight:600}
 .dim{color:var(--mute)}
+.search{margin-top:10px}.srow{display:flex;gap:8px;align-items:center;margin-top:6px}.sowner{min-width:90px}
+.srow input{flex:1;min-width:0;background:#0b120e;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:12px ui-monospace,monospace}
 .note{color:var(--mute);font-size:12px}
 #excluded{font-size:12px;color:var(--mute)}
 </style>
@@ -216,6 +218,19 @@ function shortSpell(n){
   return n.replace(/ Self( [IVX]+)?$/, '$1');
 }
 
+// material id -> the name the game puts in front of the item ("Gold Ring"); spelling as on the salvage bags
+const MATERIALS = ['', 'Ceramic','Porcelain','Cloth','Linen','Satin','Silk','Velvet','Wool','Gem','Agate','Amber','Amethyst','Aquamarine','Azurite',
+  'Black Garnet','Black Opal','Bloodstone','Carnelian','Citrine','Diamond','Emerald','Fire Opal','Green Garnet','Green Jade','Hematite','Imperial Topaz',
+  'Jet','Lapis Lazuli','Lavender Jade','Malachite','Moonstone','Onyx','Opal','Peridot','Red Garnet','Red Jade','Rose Quartz','Ruby','Sapphire',
+  'Smoky Quartz','Sunstone','Tiger Eye','Tourmaline','Turquoise','White Jade','White Quartz','White Sapphire','Yellow Garnet','Yellow Topaz','Zircon',
+  'Ivory','Leather','Armoredillo Hide','Gromnie Hide','Reedshark Hide','Metal','Brass','Bronze','Copper','Gold','Iron','Pyreal','Silver','Steel',
+  'Stone','Alabaster','Granite','Marble','Obsidian','Sandstone','Serpentine','Wood','Ebony','Mahogany','Oak','Pine','Teak'];
+// the item's name as the game shows it: material first, like the server's GetNameWithMaterial
+function gameName(name, matId){
+  const mat = MATERIALS[matId] || '';
+  if (!mat) return name;
+  return `${mat} ${name.replace(mat, '').replace(/\s+/g, ' ').trim()}`;
+}
 function buildData(buf, fileName){
   const db = readSqlite(buf);
   const items = [];
@@ -227,7 +242,7 @@ function buildData(buf, fileName){
     const punch = (I[K.attackType] || 0) & 0x11;
     const cls = r.ObjectClass === 1 ? 'melee' : r.ObjectClass === 9 ? 'missile' : 'caster';
     let kind = punch ? 'unarmed' : (KIND_OF_SKILL[skill] || (cls === 'caster' ? 'caster' : cls));
-    const name = r.ObjectName || it.str[1] || '?', long = it.str[16] || '';
+    const name = gameName(r.ObjectName || it.str[1] || '?', it.ints[131] || 0), long = it.str[16] || '';
     const spells = [...new Set(it.spells)].map(id => SPELLS[id]).filter(Boolean).map(n => ({n: shortSpell(n), c: TIERS.some(t => n.startsWith(t + ' '))}));
     const w = {o: r.OwnerCharName, n: name, d: long && long !== name && long.length < 80 ? long : '', cls, kind, skill,
       max: I[K.maxDmg] || 0, vari: F[K.variance] || 0, speed: I[K.speed] || 0, atk: F[K.attack] || 0, dmod: F[K.dmgBonus] || 0,

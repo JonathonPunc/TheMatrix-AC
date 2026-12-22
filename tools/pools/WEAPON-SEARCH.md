@@ -1,7 +1,7 @@
 # Weapon Search for Virindi Global Inventory
 
 A one-file weapon finder for Asheron's Call. It reads the same item database as the
-[Suit Search](../suit-search): the one the **Virindi Global Inventory** plugin keeps.
+[Suit Search](SUIT-SEARCH.md): the one the **Virindi Global Inventory** plugin keeps.
 It lists the best weapons across everything your characters hold, mules included.
 
 It works on any server.
