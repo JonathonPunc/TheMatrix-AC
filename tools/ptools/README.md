@@ -25,6 +25,8 @@ PTools used to be called **Pools** (and **CTank** before that). Installing PTool
 - **Icons on the Virindi bar:** if you run Virindi View Service (it comes with Virindi Tank), each tool gets its own icon on
   the same bar as Virindi Tank and UtilityBelt: Stats (shows or hides the HUD), Suit builder, Weapon search, Auto Tinker
   and Mule. `/ptools bar off` removes them.
+- **Blue or green:** the small colored box in every window's title bar switches all of PTools between blue (the default) and
+  green. `/ptools theme blue` and `/ptools theme green` do the same.
 - **Suit builder** and **Weapon search:** open the [suit search](SUIT-SEARCH.md) and the [weapon search](WEAPON-SEARCH.md)
   (both built into PTools) in your browser, and tell you where your Virindi Global Inventory file is. The suit builder
   shows item names as the game does and gives a copyable search string per character, to find the pieces on your mules.
@@ -40,13 +42,14 @@ its corner closes it.
 
 1. Put the item (armor or weapon) and the salvage bags in your pack. Select the item and click **Add selected item**.
 2. Check the **Salvage** material (change it with the arrows). It starts on the usual one for the item: Steel on armor,
-   Iron on melee weapons, Mahogany on bows and crossbows, Green Garnet (or Brass) on casters. It only offers tinkering
-   salvage you carry, with how many full (100) bags: the server won't tinker with a partial bag. Tick **Salvage is right** beside it to confirm: Start only works once it's
+   Iron on melee weapons, Mahogany on bows and crossbows, Green Garnet (or Brass) on casters. It only offers
+   salvage you carry that works on that kind of item, with how many full (100) bags: the server won't tinker with a partial
+   bag, not even one at 99. If the usual salvage is missing, it says so. Tick **Salvage is right** beside it to confirm: Start only works once it's
    ticked, and changing the item or the salvage clears it.
 3. Set the **Minimum %** (default 99.5) and **Stop at** (the tink count to stop at, up to the server's cap of 12) with the arrows.
 4. Click **Start**. Before every tink it picks the bag to use: the lowest-workmanship bag that still reaches your
    minimum, so the better bags are kept for the harder tinks (foolproof bags only when nothing else reaches it).
-   Each tink is added to the list as it runs: yellow while in progress, green when done. **Stop**, or `/ptools tinker stop`, stops it at once.
+   Each tink is added to the list as it runs: yellow while in progress, blue (or green, in the green theme) when done. **Stop**, or `/ptools tinker stop`, stops it at once.
 
 The success chance is the server's own formula, worked out again before every tink from your current buffed skill, so
 an expiring buff can't catch it out. After each tink it waits for the server's result, the item's new tink count and the
@@ -54,7 +57,9 @@ used bag leaving your pack before it starts the next one. It stops, and says why
 - the item reaches the tink count you picked, or the 12-tink cap
 - no bag left reaches your minimum %
 - a tink fails (the item is destroyed, as in the base game)
-- the server refuses a tink, or sends no result within 20 seconds (nothing is used up then)
+- **a buff drops:** it watches the tinkering skill the salvage uses, so losing anything that feeds it (the skill buff, Focus,
+  Brilliance and so on) stops the run and tells you how far the skill fell. It also stops with 5 seconds of Brilliance left
+- the server refuses a tink, or sends no result within 20 seconds and the item's tink count hasn't gone up
 
 If your crafting "chance of success" confirmation box is on, PTools switches it off for the run (with TheMatrix's
 `/tinkconfirm` command) and back on when it stops, so you don't have to click **Yes** on every tink. On a server without
@@ -108,6 +113,8 @@ The old `/pools` and `/ct` commands still work.
 | `/ptools suits` | open the suit builder |
 | `/ptools weapons` | open the weapon search |
 | `/ptools reset` | start the meters over |
+| `/ptools menu` | open or close the PTools window |
+| `/ptools theme blue`, `/ptools theme green` | color of the PTools windows and HUD |
 | `/ptools tinker` | open or close the Auto Tinker window |
 | `/ptools tinker stop` | stop the Auto Tinker |
 | `/ptools mule` | open or close the Mule window |
