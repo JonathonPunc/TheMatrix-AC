@@ -20,6 +20,11 @@ PTools used to be called **Pools** (and **CTank** before that). Installing PTool
 - **Auto Tinker** (its own dark window, opened with the **Auto Tinker** button or `/ptools tinker`): tinkers an armor
   piece or a weapon with one salvage material, tink by tink.
   See [Auto Tinker](#auto-tinker) below.
+- **Mule** (its own window, opened with the **Mule** button or `/ptools mule`): hands every unequipped item of the kinds
+  you tick to your mule, as fast as the server takes them. See [Mule](#mule) below.
+- **Icons on the Virindi bar:** if you run Virindi View Service (it comes with Virindi Tank), each tool gets its own icon on
+  the same bar as Virindi Tank and UtilityBelt: Stats (shows or hides the HUD), Suit builder, Weapon search, Auto Tinker
+  and Mule. `/ptools bar off` removes them.
 - **Suit builder** and **Weapon search:** open the [suit search](SUIT-SEARCH.md) and the [weapon search](WEAPON-SEARCH.md)
   (both built into PTools) in your browser, and tell you where your Virindi Global Inventory file is. The suit builder
   shows item names as the game does and gives a copyable search string per character, to find the pieces on your mules.
@@ -56,6 +61,23 @@ If your crafting "chance of success" confirmation box is on, PTools switches it 
 that command it leaves the box alone and asks you to click **Yes** on each tink. Imbue salvage (Sunstone, Black Opal and so on) isn't
 listed: imbues are one at a time anyway.
 
+## Mule
+
+Open it with the **Mule** button in the PTools window, or `/ptools mule`.
+
+1. Stand next to your mule, click it, then click **Use selected**. Only a player character can be picked.
+2. Check the name and tick **... is my mule**. Picking another character, or logging in again, clears the tick.
+3. Tick what to give: armor and shields, clothing and cloaks, jewelry and trinkets, melee weapons, missile weapons and ammo,
+   wands, salvage, gems and aetheria, pyreals and notes, keys and lockpicks, spell components, scrolls and books, food and
+   healing kits, mana stones, crafting items, or everything else. Each box shows how many you carry, and your ticks are remembered.
+4. Click **Go** and stand still. **Stop**, or `/ptools mule stop`, stops it at once.
+
+It gives everything of those kinds in your main pack and side packs. Worn or wielded items are never given, and neither are
+the packs themselves or foci. **Tinkered or imbued weapons stay with you too:** each weapon is appraised after you click Go, and
+one that can't be appraised is also kept. The next item goes out as soon as the server confirms the last one. Attuned items can't be
+given, so they are skipped and counted. It stops, and says why, when the mule is full, leaves, or isn't accepting gifts
+(on the mule, turn on the character option **Let other players give you items**).
+
 ## Install
 
 1. Download **`PToolsSetup.exe`** from the [latest PTools release](https://github.com/JonathonPunc/TheMatrix-AC/releases/latest).
@@ -72,7 +94,7 @@ Needs Decal 3.0 (and the .NET Framework 4.8 that comes with Windows 10 and 11).
 
 ## Commands
 
-The old `/ptools` and `/ct` commands still work.
+The old `/pools` and `/ct` commands still work.
 
 | Command | What it does |
 | --- | --- |
@@ -88,4 +110,7 @@ The old `/ptools` and `/ct` commands still work.
 | `/ptools reset` | start the meters over |
 | `/ptools tinker` | open or close the Auto Tinker window |
 | `/ptools tinker stop` | stop the Auto Tinker |
+| `/ptools mule` | open or close the Mule window |
+| `/ptools mule stop` | stop giving items to the mule |
+| `/ptools bar on`, `/ptools bar off` | show or remove the icons on the Virindi bar |
 | `/ptools help`, `/ptools version` | help and version |
