@@ -352,14 +352,18 @@ function search(o){
   };
   // skipped slots start out occupied, so no item that covers one can be picked
   let beam = [{f:o.skip, pick:[], best:new Float32Array(F), setN:0, setN2:0, rat:0, al:0, extra:0, score:0}];
-  const W = 3000;
-  for (const [bit] of STEPS){
-    // each candidate: the whole piece (it covers this slot), or the piece cut down to just this slot
+  const W = 3000, SAME = 5;
+  // each candidate for a slot: the whole piece (it covers this slot), or the piece cut down to just this slot
+  const byBit = STEPS.map(([bit]) => {
     const cands = [];
     for (const p of pre){
       if (p.it.m & bit) cands.push([p, p.it.k === 'jewelry' ? bit : p.it.m, null]);
       for (const [b, tool] of p.cut) if (b === bit && p.it.m !== b) cands.push([p, b, tool]);
     }
+    return cands;
+  });
+  for (let si = 0; si < STEPS.length; si++){
+    const bit = STEPS[si][0], cands = byBit[si];
     if (!cands.length) continue;
     const next = [];
     for (const s of beam){
@@ -370,16 +374,20 @@ function search(o){
         if (s.pick.some(x => x.p === p)) continue;
         const best = s.best.slice();
         for (const [fi2,v] of p.fam) if (v > best[fi2]) best[fi2] = v;
-        const c = {f: s.f|occ, pick: s.pick.concat([{p, bit, tool}]), best, setN: s.setN+p.set, setN2: s.setN2+p.set2, rat: s.rat+p.rat, al: s.al+p.al, extra: s.extra+p.extra};
+        const c = {f: s.f|occ, pick: s.pick.concat([{p, bit, tool, occ}]), best, setN: s.setN+p.set, setN2: s.setN2+p.set2, rat: s.rat+p.rat, al: s.al+p.al, extra: s.extra+p.extra};
         c.score = score(c);
         next.push(c);
       }
     }
     next.sort((a,b) => b.score - a.score);
-    const seen = new Set(); beam = [];
+    // suits so far with the same slots taken, the same cantrips and the same set counts can only differ in ratings and armor:
+    // keep the best few of each, so the room goes to really different suits
+    const seen = new Set(), same = new Map(); beam = [];
     for (const s of next){
+      const kind = s.f + '|' + s.best.join() + '|' + Math.min(s.setN, o.setN) + '|' + Math.min(s.setN2, o.setN2), n = same.get(kind) || 0;
+      if (n >= SAME) continue;
       const key = s.pick.map(x=>x.p.it.i+(x.tool?'/'+x.bit:'')).sort().join(',');
-      if (seen.has(key)) continue; seen.add(key); beam.push(s);
+      if (seen.has(key)) continue; seen.add(key); same.set(kind, n + 1); beam.push(s);
       if (beam.length >= W) break;
     }
   }
@@ -390,7 +398,40 @@ function search(o){
     if (seenArmor.has(k)) continue; seenArmor.add(k); top.push(st);
     if (top.length === 5) break;
   }
-  return {top, F};
+  // Last pass over each suit: a legendary picked for one slot may turn out to be covered by a later piece. Then the
+  // earlier slot is free to take something with better ratings, so try every other piece in every slot until none helps.
+  const build = pick => {
+    const s = {f:o.skip, pick, best:new Float32Array(F), setN:0, setN2:0, rat:0, al:0, extra:0};
+    for (const x of pick){
+      s.f |= x.occ; s.setN += x.p.set; s.setN2 += x.p.set2; s.rat += x.p.rat; s.al += x.p.al; s.extra += x.p.extra;
+      for (const [i,v] of x.p.fam) if (v > s.best[i]) s.best[i] = v;
+    }
+    s.score = score(s); return s;
+  };
+  const improve = s => {
+    for (let round = 0; round < 40; round++){
+      let better = null;
+      for (let i = -1; i < s.pick.length; i++){   // -1: only fill an empty slot
+        const rest = s.pick.filter((_, j) => j !== i), used = rest.reduce((a, x) => a | x.occ, o.skip), base = build(rest);
+        STEPS.forEach(([bit], si) => { if (used & bit) return;
+          for (const [p, occ, tool] of byBit[si]){
+            if (used & occ || rest.some(x => x.p === p)) continue;
+            const best = base.best.slice(); for (const [k,v] of p.fam) if (v > best[k]) best[k] = v;
+            const sc = score({best, setN: base.setN+p.set, setN2: base.setN2+p.set2, rat: base.rat+p.rat, al: base.al+p.al, extra: base.extra+p.extra});
+            if (sc > (better ? better.sc : s.score) + 1e-6) better = {sc, pick: rest.concat([{p, bit, tool, occ}])};
+          } });
+      }
+      if (!better) break;
+      s = build(better.pick);
+    }
+    return s;
+  };
+  const done = new Set(), out = [];
+  for (const s of top.map(improve).sort((a,b) => b.score - a.score)){
+    const k = s.pick.map(x => x.p.it.i).sort((a,b)=>a-b).join(',');
+    if (!done.has(k)){ done.add(k); out.push(s); }
+  }
+  return {top: out, F};
 }
 
 function render(res, o, ms){

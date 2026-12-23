@@ -47,6 +47,8 @@ anywhere, and the page loads nothing from the internet.
   your items carry it. The seven protection cantrips (Acid, Bludgeoning, Flame,
   Frost, Piercing, Slashing and Storm Ward) are selected by default. A suit
   scores the best tier it reaches for each cantrip, so a duplicate adds nothing.
+- **Better ratings win ties:** when a cantrip is already covered by another piece, or several pieces have it, it takes the
+  ones with the higher ratings. Every suit gets a last check of all your other pieces in every slot.
 - **Ratings:** damage, damage resist, crit damage, crit damage resist, heal
   boost and vitality, each with its own weight (Off, Low, Normal or High). At
   Normal, 5 rating points are worth one cantrip tier, for example Epic to

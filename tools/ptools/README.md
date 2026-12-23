@@ -77,6 +77,10 @@ Open it with the **Mule** button in the PTools window, or `/ptools mule`.
    healing kits, mana stones, crafting items, or everything else. Each box shows how many you carry, and your ticks are remembered.
 4. Click **Go** and stand still. **Stop**, or `/ptools mule stop`, stops it at once.
 
+**Never give list:** click **Never give**, select an item in your packs or one you're wearing, and click **Add selected**. It
+stays on the list until you click **Remove**. The list is saved, and all your characters on that server share it. A stackable
+item (components, for example) is protected by name, so every stack of it stays; anything else is that one item only.
+
 It gives everything of those kinds in your main pack and side packs. Worn or wielded items are never given, and neither are
 the packs themselves or foci. **Tinkered or imbued weapons stay with you too:** each weapon is appraised after you click Go, and
 one that can't be appraised is also kept. The next item goes out as soon as the server confirms the last one. Attuned items can't be
