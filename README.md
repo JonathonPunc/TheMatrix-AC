@@ -82,6 +82,7 @@ You need your own Asheron's Call client and game files.
   - **Custom rare: The Blue Pill** (trinket, **25 Rare Tokens**): comes already imbued with **Damage Rating +3**, **+4% XP** and **Damage Reduction Rating +1**, plus **Vitality 50**. Tradeable, no level requirement. (The Red Pill trades 1 damage rating for 2% more XP and four Legendary spells.)
   - **Wand of Knights** (**5 Rare Tokens**, from the next restart): a buffing wand for melee characters, with no requirements: **+30% melee defense**, +18% mana conversion, and Legendary Creature Enchantment, Life Magic, Item Enchantment and Defender. It's a rare, so it can't be tinkered.
   - **Eternal Health Kit** and **Eternal Stamina Kit** (**5 Rare Tokens** each, from the next restart): healing kits that never run out. Copies of the rare kits: +100 to Healing and 160% restored. You need Healing trained.
+  - **Eternal Mana Charge** (**5 Rare Tokens**, from the next restart): a mana stone that never runs out and never breaks. Each use gives up to **10,000 mana** to the items you're wearing, or to one item you pick.
 - **Neo**, next to Morpheus, is the tailor. He sells:
   - **tailoring tools:** armor and weapon tailoring kits, the top and bottom layering tools, and the main, middle and lower reduction tools;
   - **Green, Red and Blue Shadow Dye;**
@@ -233,6 +234,7 @@ The game client keeps `/fellow`, `/fellowship`, `/f`, `/g` and `/group` for fell
 | Date | Change |
 |---|---|
 | 2026-12-23 | **PTools 1.2.3**: the Mule window has a saved **Never give** list (add the selected item; shared by all your characters on a server; stackable items by name). The suit builder takes higher-rated pieces when the cantrips are the same, and offers more different suits. The Auto Tinker's bag count stays right after each tink, and salvage names are clearer. |
+| 2026-12-23 | **Eternal Mana Charge**, pending restart: 101049, sold by Morpheus for 5 Rare Tokens. Copy of the rare 30254 with the same numbers (10,000 mana per use, unlimited uses, never destroyed). |
 | 2026-12-23 | **Eternal Health Kit** and **Eternal Stamina Kit**, pending restart: 101047 and 101048, sold by Morpheus for 5 Rare Tokens each. Copies of the rares 30247 and 30249 with the same numbers (+100 Healing, 160% restored, unlimited uses). |
 | 2026-12-23 | **Wand of Knights**, pending restart: 101046, sold by Morpheus for 5 Rare Tokens. Copy of the rare Wand of the Frore Crystal (30375, look only): +30% melee defense, +18% mana conversion, Legendary Creature Enchantment / Life Magic / Item Enchantment Aptitude and Legendary Defender (6046, 6060, 6056, 6091); no wield, level or lore requirement; no workmanship, so it can't be tinkered. |
 | 2026-12-23 | **Mule Trainer**, pending restart: new name for the Marketplace mule NPC (101043), who was called The Trainman, like the Mobil Avenue kill-task NPC (100790, keeps his name). |
