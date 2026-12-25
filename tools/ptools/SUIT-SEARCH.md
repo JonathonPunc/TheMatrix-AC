@@ -41,8 +41,8 @@ anywhere, and the page loads nothing from the internet.
   **Cut down to ... only** and names the tool (Armor Main, Lower or Middle
   Reduction Tool). Untick **Allow cutting armor down to one slot** to keep every
   piece whole.
-- **Two armor sets at once**, each with its own piece count, for 5/4 or 5/3
-  splits.
+- **Up to three armor sets at once**, each with its own piece count, for
+  example 5/4, 5/2/2 or 3/3/3 splits.
 - **Cantrips:** pick any you want from a filterable list. Each shows how many of
   your items carry it. The seven protection cantrips (Acid, Bludgeoning, Flame,
   Frost, Piercing, Slashing and Storm Ward) are selected by default. A suit

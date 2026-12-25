@@ -86,8 +86,10 @@ td.c span{display:inline-block;margin:0 4px 2px 0;font-size:12px}
     <label><select id="set" aria-label="First set"></select></label>
     <label>Pieces <input type="number" id="setn" min="1" max="9" value="5"></label><br>
     <label><select id="set2" aria-label="Second set"></select></label>
-    <label>Pieces <input type="number" id="setn2" min="1" max="9" value="4"></label>
-    <div class="note">Two sets at once, for 5/4 or 5/3 splits.</div>
+    <label>Pieces <input type="number" id="setn2" min="1" max="9" value="4"></label><br>
+    <label><select id="set3" aria-label="Third set"></select></label>
+    <label>Pieces <input type="number" id="setn3" min="1" max="9" value="2"></label>
+    <div class="note">Up to three sets at once, for example 5/4, 5/2/2 or 3/3/3. There are 9 armor slots, so keep the total at 9 or less.</div>
   </fieldset>
   <fieldset>
     <legend>Cantrips wanted</legend>
@@ -272,10 +274,10 @@ $('char').innerHTML = '';
 for (const c of D.chars) $('char').add(new Option(c.level ? `${c.name} (level ${c.level})` : `${c.name} (level unknown)`, c.name));
 $('owners').innerHTML = D.chars.map(c => `<label><input type="checkbox" class="own" value="${esc(c.name)}" checked> ${esc(c.name)}</label>`).join('') + '<br>';
 const setCounts = {};
-$('set').innerHTML = ''; $('set2').innerHTML = '';
+$('set').innerHTML = ''; $('set2').innerHTML = ''; $('set3').innerHTML = '';
 for (const it of D.items) if (it.s) setCounts[it.s] = (setCounts[it.s]||0)+1;
-for (const id of ['set','set2']){
-  $(id).add(new Option(id === 'set' ? 'No set' : 'No second set', ''));
+for (const id of ['set','set2','set3']){
+  $(id).add(new Option({set:'No set', set2:'No second set', set3:'No third set'}[id], ''));
   for (const [s,n] of Object.entries(setCounts).sort((a,b)=>b[1]-a[1])) $(id).add(new Option(`${s.replace(/([a-z])([A-Z])/g,'$1 $2')} (${n})`, s));
 }
 famCount = {};
@@ -325,6 +327,7 @@ function options(){
     kinds: new Set(['armor','clothing','jewelry'].filter(k => $('k-'+k).checked)),
     set: $('set').value, setN: Math.max(1, +$('setn').value || 5),
     set2: $('set2').value && $('set2').value !== $('set').value ? $('set2').value : '', setN2: Math.max(1, +$('setn2').value || 4),
+    set3: $('set3').value && $('set3').value !== $('set').value && $('set3').value !== $('set2').value ? $('set3').value : '', setN3: Math.max(1, +$('setn3').value || 2),
     fams: [...wanted], ratings: Object.fromEntries([...document.querySelectorAll('.rat')].map(x => [x.dataset.k, +x.value])),
     alw: +$('alw').value,
     cut: $('cut').checked,
@@ -340,6 +343,7 @@ function search(o){
     extra: it.c.filter(([t,f]) => !fi.has(f)).length,
     set: o.set && it.s === o.set ? 1 : 0,
     set2: o.set2 && it.s === o.set2 ? 1 : 0,
+    set3: o.set3 && it.s === o.set3 ? 1 : 0,
     rat: Object.entries(it.r).reduce((a,[k,v]) => a + v*(o.ratings[k]||0), 0),
     al: it.al || 0,
     cut: o.cut ? reductions(it) : [],
@@ -347,11 +351,12 @@ function search(o){
   const score = s => {
     let c = 0; for (let i=0;i<F;i++) c += s.best[i];
     const setPart = (o.set ? Math.min(s.setN, o.setN)*1500 + (s.setN >= o.setN ? 3000 : 0) : 0)
-                  + (o.set2 ? Math.min(s.setN2, o.setN2)*1500 + (s.setN2 >= o.setN2 ? 3000 : 0) : 0);
+                  + (o.set2 ? Math.min(s.setN2, o.setN2)*1500 + (s.setN2 >= o.setN2 ? 3000 : 0) : 0)
+                  + (o.set3 ? Math.min(s.setN3, o.setN3)*1500 + (s.setN3 >= o.setN3 ? 3000 : 0) : 0);
     return c*1000 + setPart + s.rat*200 + s.al*o.alw + s.extra*5;
   };
   // skipped slots start out occupied, so no item that covers one can be picked
-  let beam = [{f:o.skip, pick:[], best:new Float32Array(F), setN:0, setN2:0, rat:0, al:0, extra:0, score:0}];
+  let beam = [{f:o.skip, pick:[], best:new Float32Array(F), setN:0, setN2:0, setN3:0, rat:0, al:0, extra:0, score:0}];
   const W = 3000, SAME = 5;
   // each candidate for a slot: the whole piece (it covers this slot), or the piece cut down to just this slot
   const byBit = STEPS.map(([bit]) => {
@@ -374,7 +379,7 @@ function search(o){
         if (s.pick.some(x => x.p === p)) continue;
         const best = s.best.slice();
         for (const [fi2,v] of p.fam) if (v > best[fi2]) best[fi2] = v;
-        const c = {f: s.f|occ, pick: s.pick.concat([{p, bit, tool, occ}]), best, setN: s.setN+p.set, setN2: s.setN2+p.set2, rat: s.rat+p.rat, al: s.al+p.al, extra: s.extra+p.extra};
+        const c = {f: s.f|occ, pick: s.pick.concat([{p, bit, tool, occ}]), best, setN: s.setN+p.set, setN2: s.setN2+p.set2, setN3: s.setN3+p.set3, rat: s.rat+p.rat, al: s.al+p.al, extra: s.extra+p.extra};
         c.score = score(c);
         next.push(c);
       }
@@ -384,7 +389,7 @@ function search(o){
     // keep the best few of each, so the room goes to really different suits
     const seen = new Set(), same = new Map(); beam = [];
     for (const s of next){
-      const kind = s.f + '|' + s.best.join() + '|' + Math.min(s.setN, o.setN) + '|' + Math.min(s.setN2, o.setN2), n = same.get(kind) || 0;
+      const kind = s.f + '|' + s.best.join() + '|' + Math.min(s.setN, o.setN) + '|' + Math.min(s.setN2, o.setN2) + '|' + Math.min(s.setN3, o.setN3), n = same.get(kind) || 0;
       if (n >= SAME) continue;
       const key = s.pick.map(x=>x.p.it.i+(x.tool?'/'+x.bit:'')).sort().join(',');
       if (seen.has(key)) continue; seen.add(key); same.set(kind, n + 1); beam.push(s);
@@ -401,9 +406,9 @@ function search(o){
   // Last pass over each suit: a legendary picked for one slot may turn out to be covered by a later piece. Then the
   // earlier slot is free to take something with better ratings, so try every other piece in every slot until none helps.
   const build = pick => {
-    const s = {f:o.skip, pick, best:new Float32Array(F), setN:0, setN2:0, rat:0, al:0, extra:0};
+    const s = {f:o.skip, pick, best:new Float32Array(F), setN:0, setN2:0, setN3:0, rat:0, al:0, extra:0};
     for (const x of pick){
-      s.f |= x.occ; s.setN += x.p.set; s.setN2 += x.p.set2; s.rat += x.p.rat; s.al += x.p.al; s.extra += x.p.extra;
+      s.f |= x.occ; s.setN += x.p.set; s.setN2 += x.p.set2; s.setN3 += x.p.set3; s.rat += x.p.rat; s.al += x.p.al; s.extra += x.p.extra;
       for (const [i,v] of x.p.fam) if (v > s.best[i]) s.best[i] = v;
     }
     s.score = score(s); return s;
@@ -417,7 +422,7 @@ function search(o){
           for (const [p, occ, tool] of byBit[si]){
             if (used & occ || rest.some(x => x.p === p)) continue;
             const best = base.best.slice(); for (const [k,v] of p.fam) if (v > best[k]) best[k] = v;
-            const sc = score({best, setN: base.setN+p.set, setN2: base.setN2+p.set2, rat: base.rat+p.rat, al: base.al+p.al, extra: base.extra+p.extra});
+            const sc = score({best, setN: base.setN+p.set, setN2: base.setN2+p.set2, setN3: base.setN3+p.set3, rat: base.rat+p.rat, al: base.al+p.al, extra: base.extra+p.extra});
             if (sc > (better ? better.sc : s.score) + 1e-6) better = {sc, pick: rest.concat([{p, bit, tool, occ}])};
           } });
       }
@@ -450,7 +455,7 @@ function render(res, o, ms){
     }).join('');
     const ratSum = {}; for (const x of s.pick) for (const [k,v] of Object.entries(x.p.it.r)) ratSum[k]=(ratSum[k]||0)+v;
     parts.push(`<article class="suit"><h2>Suit ${n+1}</h2>
-      <div class="summary"><span><b>${s.pick.length}</b> pieces</span>${o.skip?`<span>${STEPS.filter(([b])=>o.skip&b).length} slot(s) skipped</span>`:''}${o.set?`<span>${esc(o.set)}: <b>${s.setN}</b> of ${o.setN}</span>`:''}${o.set2?`<span>${esc(o.set2)}: <b>${s.setN2}</b> of ${o.setN2}</span>`:''}<span>AL total <b>${s.al}</b></span>
+      <div class="summary"><span><b>${s.pick.length}</b> pieces</span>${o.skip?`<span>${STEPS.filter(([b])=>o.skip&b).length} slot(s) skipped</span>`:''}${o.set?`<span>${esc(o.set)}: <b>${s.setN}</b> of ${o.setN}</span>`:''}${o.set2?`<span>${esc(o.set2)}: <b>${s.setN2}</b> of ${o.setN2}</span>`:''}${o.set3?`<span>${esc(o.set3)}: <b>${s.setN3}</b> of ${o.setN3}</span>`:''}<span>AL total <b>${s.al}</b></span>
       ${Object.entries(ratSum).map(([k,v])=>`<span>${RLABEL[k]||k} <b>${v}</b></span>`).join('')}<span>From: ${esc(ownersUsed)}</span></div>
       <div class="tags">${tags}</div>
       <div class="tablewrap"><table><thead><tr><th>Slot</th><th>Item</th><th>Held by</th><th>AL</th><th>Cantrips and ratings</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
