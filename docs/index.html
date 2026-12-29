@@ -108,10 +108,11 @@ footer{padding:20px max(5vw,16px);background:var(--navy);color:#d3e0f5;font-size
  <div class="sec"><h3>Loot that goes past tier 8</h3>
   <p>The highest gear rating you can roll, with the extra damage each tier adds to melee and elemental missile weapons.</p>
   <div class="bar"><span>Tier 8</span><i style="width:30%">+3</i></div>
-  <div class="bar"><span>Tier 9</span><i style="width:55%">+5 rating, +5 damage</i></div>
-  <div class="bar"><span>Tier 10</span><i style="width:80%">+8 rating, +8 damage</i></div>
-  <div class="bar"><span>Tier 11</span><i style="width:100%">+10 rating, +11 damage</i></div>
-  <p>Casters gain 6%, 10% and 14% elemental damage. Tier 11 starts on December 27.</p></div>
+  <div class="bar"><span>Tier 9</span><i style="width:50%">+5 rating, +5 damage</i></div>
+  <div class="bar"><span>Tier 10</span><i style="width:68%">+8 rating, +8 damage</i></div>
+  <div class="bar"><span>Tier 11</span><i style="width:84%">+10 rating, +11 damage</i></div>
+  <div class="bar"><span>Tier 12</span><i style="width:100%">+12 rating, +14 damage</i></div>
+  <p>Casters gain 6%, 10%, 14% and 18% elemental damage. Tier 12, in The Archive, also adds the Prismatic set and a Gossamer Flesh strike on weapons.</p></div>
 </div></section>
 
 <section class="band" id="market"><div class="in">
@@ -192,7 +193,8 @@ const P=[
 ["The Eternal Colosseum",61,68,O,"Waves","Ten waves, then it starts again. About 640 million XP and 320,000 luminance a round, no looting."],
 ["The Foundry (Tier 9)",105,68,O,"Tier 9","175 Tempered Iron Golems in big open rooms."],
 ["The Foundry (Tier 10)",110,68,O,"Tier 10","Straight to 175 Platinum Golems, and The Platinum King in the pit at the far end."],
-["The Source",83,68,O,"Tier 11","1,716 rooms of Hollow Servitors and Virindi Keepers: the best loot on the server (tier 11 from December 27, tier 10 until then). Bring a key to the Private Chamber boss for a guaranteed daily Rare Token."],
+["The Source",83,68,O,"Tier 11","1,716 rooms of Hollow Servitors and Virindi Keepers: tier 11 loot. Bring a key to the Private Chamber boss for a guaranteed daily Rare Token."],
+["The Archive (Tier 12)",127,68,O,"Tier 12, the final tier","Glitched Exiles, Programs and Daemons that split in three when they die. The best loot on the server: ratings up to +12, Prismatic set armor, and weapons that strip 225 armor on hit. Rare Tokens drop more often, and The Architect gives one a day."],
 ["Graveyard",72,136,C,"","Always in night mode, so its night spawns run around the clock."],
 ["Hoshino Fortress",64.56,134.17,C],["Rynthid Encampment",58.83,129.09,C],["Paradox-touched Valley Tent",56.12,121.93,C],["Neftet",57.04,114.33,C],["Gear Knight Invasion Area",61.39,108.02,C],
 ["The Colosseum",68.17,104.46,C],["Aerlinthe Island",75.83,104.46,C],["Black Spawn Den",82.61,108.02,C],["Hills Citadel",86.96,114.33,C],
@@ -207,7 +209,7 @@ let s=`<defs><radialGradient id="g"><stop offset="0" stop-color="#f3e4ff"/><stop
 <path d="M33 13Q52 2 76 4.500Q102 4 113 16Q125 28 123 48Q129 66 126 83Q127 100 110 105Q90 108.500 72 106Q46 110 28 103Q15 98 18 82Q13 62 21 45Q19 22 33 13Z" fill="#35507f"/>
 <path d="M33 13Q52 2 76 4.500Q102 4 113 16Q106 12 78 10Q52 9 36 20Q24 32 25 48Q18 66 22 84Q24 97 34 104Q15 100 18 82Q13 62 21 45Q19 22 33 13Z" fill="#4a6799"/>
 <circle cx="72" cy="42" r="26" fill="none" stroke="#5f7db0" stroke-width="5"/><circle cx="72" cy="42" r="16" fill="none" stroke="#5f7db0" stroke-width="4"/><circle cx="72" cy="42" r="4.500" fill="#7f9bc9"/><circle cx="72" cy="41.300" r="3" fill="#dcebff"/>
-<path d="M72 68V94M22 82H126M22 94H122" stroke="#5f7db0" stroke-width="4" fill="none"/>`;
+<path d="M72 68V94M22 82H126M22 94H128" stroke="#5f7db0" stroke-width="4" fill="none"/>`;
 P.forEach((p,i)=>{const x=p[1],y=Y(p[2]),o=p[3]===O?1:.8;
 s+=`<g class="p" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p[0])}"><ellipse cx="${x+1.2}" cy="${y+3.2}" rx="${2.9*o}" ry=".9" fill="#1f3358"/><ellipse class="r" cx="${x}" cy="${y}" rx="${2.3*o}" ry="${3.3*o}" fill="${p[3]===O?'url(#g)':p[3]===T?'#3fb6e8':'#ffffff'}" stroke="#14254a" stroke-width=".6"/><rect class="hit" x="${x-2.7}" y="${y-5}" width="5.400" height="10"/></g>`});
 s+='<text id="lab" text-anchor="middle" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="4.600" fill="#ffffff" stroke="#0b1f42" stroke-width="1.600" paint-order="stroke" stroke-linejoin="round" pointer-events="none"></text>';
@@ -221,7 +223,7 @@ pick(0);
 const by=n=>P.find(p=>p[0]===n),G=[
 ["Kill and keep moving","These leave no corpses. Each kill can drop a 250,000 note (1%), a Legendary Key (1%), a Salvage Token (0.5%) or foolproof salvage (0.2%) straight into your pack.",["Matrix Hive","The Power Plant","The Chateau","Club Hel","The Burly Brawl"]],
 ["Work your way up","",["The Training Program","The Construct","Mobil Avenue","Deja Vu","The Rabbit Hole"]],
-["Endgame loot","",["Drudge Depths","Machine City","The Dojo","The Paradox Fields","The Foundry (Tier 9)","The Foundry (Tier 10)","The Source"]],
+["Endgame loot","",["Drudge Depths","Machine City","The Dojo","The Paradox Fields","The Foundry (Tier 9)","The Foundry (Tier 10)","The Source","The Archive (Tier 12)"]],
 ["Wave fights","",["Siege of Zion","The Eternal Colosseum"]]];
 $('groups').innerHTML=G.map(g=>`<div class="sec"><h3>${g[0]}</h3>${g[1]?`<p>${g[1]}</p>`:''}<div class="dg">${g[2].map(n=>{const p=by(n);return`<div><h4>${esc(n)}</h4><p class="tag">${esc(p[4])}</p><p>${esc(p[5])}</p></div>`}).join('')}</div></div>`).join('')
 +[[C,'Classic dungeons, one step away'],[T,'Getting around']].map(([k,h])=>`<div class="sec"><h3>${h}</h3><ul class="names">${P.filter(p=>p[3]===k).map(p=>`<li>${esc(p[0])}</li>`).join('')}</ul></div>`).join('');
