@@ -5,6 +5,8 @@ An Asheron's Call (ACEmulator) server. **High-XP PvE, in beta: new content is ad
 **Connect:** `thematrixac.duckdns.org`, port `9000` (it's in ThwargLauncher's server list as *TheMatrix*).
 You need your own Asheron's Call client and game files.
 
+**Server page:** https://jonathonpunc.github.io/TheMatrix-AC/
+
 ## Features
 
 - **Virindi Tank users:** stamina kits and Prismatic Pea splitting only work with our updated **`gameinfodb.ugd`**. Get it from the TheMatrix Discord (https://discord.gg/xhgpY4Bfs) and replace the one in your `VirindiPlugins\VirindiTank` folder, with the game closed.
