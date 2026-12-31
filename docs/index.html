@@ -75,7 +75,7 @@ footer{padding:20px max(5vw,16px);background:var(--navy);color:#d3e0f5;font-size
   <ul class="nums"><li><b>5x</b>kill XP and luminance</li><li><b>10x</b>quest XP</li><li><b>2x</b>faster respawns</li><li><b id="cnt"></b>portals in one place</li></ul>
  </div>
  <div>
-  <svg id="map" viewBox="12 0 120 113" role="group" aria-label="Map of the Portal Hub. Choose a portal to see where it goes."></svg>
+  <svg id="map" viewBox="12 0 143 113" role="group" aria-label="Map of the Portal Hub. Choose a portal to see where it goes."></svg>
   <div class="key"><span><i style="background:#b987ff"></i>Our dungeons</span><span><i style="background:#ffffff"></i>Classic dungeons</span><span><i style="background:#3fb6e8"></i>Travel and services</span></div>
   <div id="info" aria-live="polite"></div>
  </div>
@@ -112,7 +112,7 @@ footer{padding:20px max(5vw,16px);background:var(--navy);color:#d3e0f5;font-size
   <div class="bar"><span>Tier 10</span><i style="width:68%">+8 rating, +8 damage</i></div>
   <div class="bar"><span>Tier 11</span><i style="width:84%">+10 rating, +11 damage</i></div>
   <div class="bar"><span>Tier 12</span><i style="width:100%">+12 rating, +14 damage</i></div>
-  <p>Casters gain 6%, 10%, 14% and 18% elemental damage. Tier 12, in The Archive, also adds the Prismatic set and a Gossamer Flesh strike on weapons.</p></div>
+  <p>Casters gain 6%, 10%, 14% and 18% elemental damage. Tier 12, in The Archive and its three sister dungeons, also adds the Prismatic set and a Gossamer Flesh strike on weapons.</p></div>
 </div></section>
 
 <section class="band" id="market"><div class="in">
@@ -176,7 +176,7 @@ const O='Our dungeon',C='Classic dungeon',T='Travel and services';
 // name, x, y (real spots in the hub), kind, short label, description
 const P=[
 ["Matrix Hive",112,120,O,"Auto-loot","346 olthoi in tunnels, back every 60 seconds. No corpses: bonus drops land in your pack. The Matrix Queen's head trades for 5 Rare Tokens a day."],
-["The Training Program",27,68,O,"Starter","240 easy monsters, back every 30 seconds, tier 8 loot and a 1% chance of a Blank Augmentation Gem on every kill."],
+["The Training Program",45.0,170.0,O,"Starter","240 easy monsters, back every 30 seconds, tier 8 loot and a 1% chance of a Blank Augmentation Gem on every kill."],
 ["The Power Plant",100.28,91.72,O,"Auto-loot","340 golems in the Hive's tunnels, back every 60 seconds. The Core waits in the deepest room with tier 9 loot."],
 ["The Chateau",26,80,O,"Auto-loot","389 undead spawns in linked great halls, back every 60 seconds. Boss: The Exile King."],
 ["Club Hel",122,80,O,"Auto-loot","389 Lugian bouncers, back every 60 seconds. Boss: The Doorman."],
@@ -184,17 +184,20 @@ const P=[
 ["The Construct",40,80,O,"Levels 115 to 160","Golems from Plasma to Molten, with a last room of 18 that come back every minute."],
 ["Mobil Avenue",54,80,O,"Levels 160 to 200","Shadows, three kinds deep. The Last Passenger has a 10% chance of a Rare Token."],
 ["Deja Vu",38,68,O,"Tier 8 and 9","Fight through the same great hall three times, harder each pass. Watch for the Black Cat."],
-["The Rabbit Hole",94,68,O,"Tier 8 and 9","A long way down: every few floors a tougher family of monsters, and The White Rabbit at the bottom."],
-["Drudge Depths",72,80,O,"Tier 9","376 big, hard drudges in a 1,701-room maze. The daily task pays 1.3 billion XP and 5 million luminance."],
-["Machine City",90,80,O,"Tier 9","Level 265 Virindi. The daily task pays 2 billion XP and 7.5 million luminance."],
-["The Dojo",108,80,O,"Tier 9","For melee fighters: weapon-swinging golems that never cast a spell. Boss: The Golem Sensei."],
-["The Paradox Fields",116,68,O,"Tier 9, outdoors","About 440 olthoi roaming open sand. The Paradox Queen drops Rare Tokens on 3 kills in 4."],
+["The Rabbit Hole",122.6,134.6,O,"Tier 8 and 9","A long way down: every few floors a tougher family of monsters, and The White Rabbit at the bottom."],
+["Drudge Depths",112.0,102.0,O,"Tier 9","376 big, hard drudges in a 1,701-room maze. The daily task pays 1.3 billion XP and 5 million luminance."],
+["Machine City",129.1,114.4,O,"Tier 9","Level 265 Virindi. The daily task pays 2 billion XP and 7.5 million luminance."],
+["The Dojo",129.1,125.6,O,"Tier 9","For melee fighters: weapon-swinging golems that never cast a spell. Boss: The Golem Sensei."],
+["The Paradox Fields",112.0,138.0,O,"Tier 9, outdoors","About 440 olthoi roaming open sand. The Paradox Queen drops Rare Tokens on 3 kills in 4."],
 ["Siege of Zion",50,68,O,"Waves","Five waves for a fellowship, ending with The Sentinel Queen."],
 ["The Eternal Colosseum",61,68,O,"Waves","Ten waves, then it starts again. About 640 million XP and 320,000 luminance a round, no looting."],
-["The Foundry (Tier 9)",105,68,O,"Tier 9","175 Tempered Iron Golems in big open rooms."],
-["The Foundry (Tier 10)",110,68,O,"Tier 10","Straight to 175 Platinum Golems, and The Platinum King in the pit at the far end."],
-["The Source",83,68,O,"Tier 11","1,716 rooms of Hollow Servitors and Virindi Keepers: tier 11 loot. Bring a key to the Private Chamber boss for a guaranteed daily Rare Token."],
-["The Archive (Tier 12)",127,68,O,"Tier 12, the final tier","Glitched Exiles, Programs and Daemons that split in three when they die. The best loot on the server: ratings up to +12, Prismatic set armor, and weapons that strip 225 armor on hit. Rare Tokens drop more often, and The Architect gives one a day."],
+["The Foundry (Tier 9)",122.6,105.4,O,"Tier 9","175 Tempered Iron Golems in big open rooms."],
+["The Foundry (Tier 10)",128.0,92.3,O,"Tier 10","Straight to 175 Platinum Golems, and The Platinum King in the pit at the far end."],
+["The Source",137.9,101.2,O,"Tier 11","1,716 rooms of Hollow Servitors and Virindi Keepers: tier 11 loot. Bring a key to the Private Chamber boss for a guaranteed daily Rare Token."],
+["The Archive (Tier 12)",143.3,113.3,O,"Tier 12, the final tier","Glitched Exiles, Programs and Daemons that split in three when they die. The best loot on the server: ratings up to +12, Prismatic set armor, and weapons that strip 225 armor on hit. Weak to cold. Rare Tokens drop more often, and the first tier 12 boss you beat each day gives 25."],
+["The Mainframe (Tier 12)",143.3,126.7,O,"Tier 12, the final tier","Gold golems, some of which break into three. Weak to acid. Same loot and difficulty as The Archive. Boss: Midas."],
+["The Infestation (Tier 12)",137.9,138.8,O,"Tier 12, the final tier","Paradox-touched olthoi packed into a real hive. Weak to bludgeon, then pierce. Same loot and difficulty as The Archive. Boss: The Brood Matriarch."],
+["The Static (Tier 12)",128.0,147.7,O,"Tier 12, the final tier","Wisps, up to storm size. Weak to lightning. Same loot and difficulty as The Archive. Boss: The Dead Signal."],
 ["Graveyard",72,136,C,"","Always in night mode, so its night spawns run around the clock."],
 ["Hoshino Fortress",64.56,134.17,C],["Rynthid Encampment",58.83,129.09,C],["Paradox-touched Valley Tent",56.12,121.93,C],["Neftet",57.04,114.33,C],["Gear Knight Invasion Area",61.39,108.02,C],
 ["The Colosseum",68.17,104.46,C],["Aerlinthe Island",75.83,104.46,C],["Black Spawn Den",82.61,108.02,C],["Hills Citadel",86.96,114.33,C],
@@ -205,9 +208,9 @@ const P=[
 $('cnt').textContent=P.length;
 const Y=y=>162-y;
 let s=`<defs><radialGradient id="g"><stop offset="0" stop-color="#f3e4ff"/><stop offset=".55" stop-color="#b06cff"/><stop offset="1" stop-color="#7d3be0"/></radialGradient></defs>
-<path d="M30 10Q50-2 76 1Q104 0 116 14Q129 26 127 48Q133 66 130 84Q132 104 112 109Q90 113 72 110Q46 114 26 107Q10 101 14 82Q9 62 17 44Q15 20 30 10Z" fill="#2467a8"/>
+<g transform="translate(-2.8 0) scale(1.2 1)"><path d="M30 10Q50-2 76 1Q104 0 116 14Q129 26 127 48Q133 66 130 84Q132 104 112 109Q90 113 72 110Q46 114 26 107Q10 101 14 82Q9 62 17 44Q15 20 30 10Z" fill="#2467a8"/>
 <path d="M33 13Q52 2 76 4.500Q102 4 113 16Q125 28 123 48Q129 66 126 83Q127 100 110 105Q90 108.500 72 106Q46 110 28 103Q15 98 18 82Q13 62 21 45Q19 22 33 13Z" fill="#35507f"/>
-<path d="M33 13Q52 2 76 4.500Q102 4 113 16Q106 12 78 10Q52 9 36 20Q24 32 25 48Q18 66 22 84Q24 97 34 104Q15 100 18 82Q13 62 21 45Q19 22 33 13Z" fill="#4a6799"/>
+<path d="M33 13Q52 2 76 4.500Q102 4 113 16Q106 12 78 10Q52 9 36 20Q24 32 25 48Q18 66 22 84Q24 97 34 104Q15 100 18 82Q13 62 21 45Q19 22 33 13Z" fill="#4a6799"/></g>
 <circle cx="72" cy="42" r="26" fill="none" stroke="#5f7db0" stroke-width="5"/><circle cx="72" cy="42" r="16" fill="none" stroke="#5f7db0" stroke-width="4"/><circle cx="72" cy="42" r="4.500" fill="#7f9bc9"/><circle cx="72" cy="41.300" r="3" fill="#dcebff"/>
 <path d="M72 68V94M22 82H126M22 94H128" stroke="#5f7db0" stroke-width="4" fill="none"/>`;
 P.forEach((p,i)=>{const x=p[1],y=Y(p[2]),o=p[3]===O?1:.8;
@@ -216,14 +219,14 @@ s+='<text id="lab" text-anchor="middle" font-family="Zilla Slab,Georgia,serif" f
 $('map').innerHTML=s;
 const gs=[...document.querySelectorAll('#map g.p')];
 const pick=i=>{const p=P[i];gs.forEach((g,k)=>g.classList.toggle('on',k===i));
- const L=$('lab');L.textContent=p[0];const half=p[0].length*1.1;L.setAttribute('x',Math.min(130-half,Math.max(14+half,p[1])));L.setAttribute('y',Y(p[2])-5.2);
+ const L=$('lab');L.textContent=p[0];const half=p[0].length*1.1;L.setAttribute('x',Math.min(153-half,Math.max(14+half,p[1])));L.setAttribute('y',Y(p[2])-5.2);
  $('info').innerHTML=`<h3>${esc(p[0])}</h3><p><span class="tag">${esc(p[4]?p[3]+', '+p[4].toLowerCase():p[3])}</span></p><p>${esc(p[5]||'No level requirement.')}</p>`};
 gs.forEach((g,i)=>{g.onclick=()=>pick(i);g.onmouseenter=()=>pick(i);g.onfocus=()=>pick(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}}});
 pick(0);
 const by=n=>P.find(p=>p[0]===n),G=[
 ["Kill and keep moving","These leave no corpses. Each kill can drop a 250,000 note (1%), a Legendary Key (1%), a Salvage Token (0.5%) or foolproof salvage (0.2%) straight into your pack.",["Matrix Hive","The Power Plant","The Chateau","Club Hel","The Burly Brawl"]],
 ["Work your way up","",["The Training Program","The Construct","Mobil Avenue","Deja Vu","The Rabbit Hole"]],
-["Endgame loot","",["Drudge Depths","Machine City","The Dojo","The Paradox Fields","The Foundry (Tier 9)","The Foundry (Tier 10)","The Source","The Archive (Tier 12)"]],
+["Endgame loot","",["Drudge Depths","Machine City","The Dojo","The Paradox Fields","The Foundry (Tier 9)","The Foundry (Tier 10)","The Source","The Archive (Tier 12)","The Mainframe (Tier 12)","The Infestation (Tier 12)","The Static (Tier 12)"]],
 ["Wave fights","",["Siege of Zion","The Eternal Colosseum"]]];
 $('groups').innerHTML=G.map(g=>`<div class="sec"><h3>${g[0]}</h3>${g[1]?`<p>${g[1]}</p>`:''}<div class="dg">${g[2].map(n=>{const p=by(n);return`<div><h4>${esc(n)}</h4><p class="tag">${esc(p[4])}</p><p>${esc(p[5])}</p></div>`}).join('')}</div></div>`).join('')
 +[[C,'Classic dungeons, one step away'],[T,'Getting around']].map(([k,h])=>`<div class="sec"><h3>${h}</h3><ul class="names">${P.filter(p=>p[3]===k).map(p=>`<li>${esc(p[0])}</li>`).join('')}</ul></div>`).join('');
@@ -237,7 +240,7 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase(),v=V[cur];
  $('shop').innerHTML=L.map(i=>`<li>${ic(i[2])}<span>${esc(i[0])}</span><small>${esc(i[1])}${i[3]?'<br>from '+esc(i[3]):''}</small></li>`).join('')||'<li>Nothing by that name. Try part of a word.</li>';$('shop').scrollTop=0};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;$('q').value='';draw();$('tabs').children[cur].focus({preventScroll:true})}};$('q').oninput=draw;draw();
 $('npc').innerHTML=[["Crystal of Brilliance","Click it before you tinker: Brilliance, legendary Strength, Endurance and Focus, and every tinkering skill buffed for 5 minutes."],
-["Link","Trade 10 full bags of one imbue salvage for a Greater bag that upgrades an imbue you already have. It always works."],
+["Link","Trade 10 foolproof bags of one imbue salvage for a Greater bag. It gives an item the stronger Greater imbue, or upgrades the one it has. The 7 elemental ones can also replace a weapon's old Rending. It always works. Morpheus also sells them for 50 Rare Tokens each."],
 ["Mule Trainer","Turns a character under 180 into a level 180 mule with 2,000 Strength. It's permanent, and mules can't fight."],
 ["The five Professors","Learn every spell level on the spot, level 8 included."],
 ["Rare Exchanger","Hand over a 250,000 note and a rare gem, get a random rare gem back."],
